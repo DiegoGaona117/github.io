@@ -57,6 +57,14 @@
   gtag('config', 'G-7L5R35E939');
 </script>
 
+    <script>
+    try {
+        const r = localStorage.getItem('dg_sesion');
+        const d = (r && r !== 'Removido') ? JSON.parse(r) : null;
+        const ok = d && d.estado !== 'removido' && (!d.expira || Date.now() <= Number(d.expira));
+        document.documentElement.dataset.vista = ok ? 'sesion' : 'visitante';
+    } catch (e) { document.documentElement.dataset.vista = 'visitante'; }
+    </script>
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -818,6 +826,12 @@
                 }
             }
         }
+    
+        /* ── VISTA POR PRODUCTO ── */
+        html[data-vista="visitante"] .solo-con-sesion { display: none !important; }
+        html[data-vista="sesion"] .solo-visitante { display: none !important; }
+        .card.bloqueado .card-img-wrap, .card.bloqueado .card-body { opacity: .6; }
+        .card.bloqueado .card-img { filter: grayscale(.6); }
     </style>
 </head>
 <body>
@@ -847,11 +861,18 @@
 <!-- HERO -->
 <div class="hero">
     <div class="hero-label">Ruta de aprendizaje</div>
-    <h1>Aprende SolidWorks con <span>Diego Gaona</span></h1>
-    <p>Módulos diseñados paso a paso para llevarte de cero hasta la certificación CSWA.</p>
+    <h1 class="solo-visitante">Aprende a modelar tus <span>piezas</span> en SolidWorks</h1>
+    <h1 class="solo-con-sesion">Aprende SolidWorks con <span>Diego Gaona</span></h1>
+    <p class="solo-visitante">Un curso paso a paso para que pases de cero a modelar tus propias piezas.</p>
+    <p class="solo-con-sesion">Módulos diseñados paso a paso para llevarte de cero hasta la certificación CSWA.</p>
 
     <!-- Stats rápidas: visibles siempre (logueado o no), no revelan precio -->
-    <div class="hero-stats">
+    <div class="hero-stats solo-visitante">
+        <span class="hero-stat">126 lecciones</span>
+        <span class="hero-stat">17 prácticas</span>
+        <span class="hero-stat">+19,000 alumnos</span>
+    </div>
+    <div class="hero-stats solo-con-sesion">
         <span class="hero-stat">232+ lecciones</span>
         <span class="hero-stat">3 exámenes CSWA</span>
         <span class="hero-stat">+200 planos PDF</span>
@@ -860,18 +881,17 @@
     </div>
 
     <div class="hero-oferta" id="hero-oferta">
-        <span class="oferta-badge">Acceso completo</span>
+        <span class="oferta-badge">Módulo de Pieza</span>
         <div class="oferta-precio">
-            <span class="oferta-monto">$1799 MXN</span>
+            <span class="oferta-monto">$___ MXN</span>
             <span class="oferta-nota">pago único · acceso de por vida</span>
         </div>
         <ul class="oferta-lista">
-            <li>232+ lecciones en video y PDF: modelado 3D, planos técnicos y ensambles, de cero a avanzado</li>
-            <li>Simulador de examen CSWA: 3 exámenes, 36 preguntas en condición real</li>
-            <li>Bonus: +200 planos PDF de práctica + 2 proyectos completos (brazo robótico y bote de basura)</li>
-            <li>Acompañamiento por WhatsApp incluido en tu pago único, desde que empiezas hasta que terminas el curso</li>
+            <li>126 lecciones en video, paso a paso y desde cero</li>
+            <li>17 prácticas con planos para modelar tus propias piezas</li>
+            <li>Acompañamiento por WhatsApp mientras avanzas</li>
         </ul>
-        <a class="oferta-cta" href="https://wa.me/5214621579719?text=Hola%20Diego%2C%20quiero%20obtener%20el%20acceso%20completo%20a%20los%20cursos%20por%20%241799" target="_blank" rel="noopener">
+        <a class="oferta-cta" href="https://wa.me/5214621579719?text=Hola%20Diego%2C%20quiero%20el%20curso%20de%20modelado%20de%20piezas" target="_blank" rel="noopener">
             💬 Quiero mi acceso →
         </a>
     </div>
@@ -892,7 +912,7 @@
 </script>
 
 <!-- RUTA -->
-<div class="ruta">
+<div class="ruta solo-con-sesion">
     <div class="ruta-step"><div class="ruta-num">1</div> Modelado 3D</div>
     <div class="ruta-arrow">→</div>
     <div class="ruta-step"><div class="ruta-num">2</div> Planos 2D</div>
@@ -903,10 +923,10 @@
 </div>
 
 <!-- GRID -->
-<div class="grid">
+<div class="grid solo-con-sesion">
 
     <!-- CARD 1 -->
-    <a class="card" href="https://diegogaona117.github.io/curso-de-solidworks-modulo-pieza-diego-gaona/">
+    <a class="card" data-producto="pieza" data-compra="Hola Diego, quiero el módulo de Pieza" href="https://diegogaona117.github.io/curso-de-solidworks-modulo-pieza-diego-gaona/">
         <div class="card-img-wrap">
             <img class="card-img" src="https://static.wixstatic.com/media/32c95b_b3183dd44b384957a103bc6d70991c48~mv2.webp" alt="Módulo de Pieza" loading="lazy">
             <span class="card-badge badge-blue">Paso 1</span>
@@ -927,7 +947,7 @@
     </a>
 
     <!-- CARD 2 -->
-    <a class="card" href="https://diegogaona117.github.io/curso-de-solidworks-modulo-pieza-diego-gaona/planos-2d.html">
+    <a class="card" data-producto="planos" data-compra="Hola Diego, quiero el módulo de Planos 2D" href="https://diegogaona117.github.io/curso-de-solidworks-modulo-pieza-diego-gaona/planos-2d.html">
         <div class="card-img-wrap">
             <img class="card-img" src="https://static.wixstatic.com/media/32c95b_d9041b1606a148ce99f60096c4c40597~mv2.webp" alt="Planos 2D" loading="lazy">
             <span class="card-badge badge-blue">Paso 2</span>
@@ -948,7 +968,7 @@
     </a>
 
     <!-- CARD 3 -->
-    <a class="card" href="https://diegogaona117.github.io/curso-de-solidworks-modulo-pieza-diego-gaona/modulo-ensamble.html">
+    <a class="card" data-producto="ensamble" data-compra="Hola Diego, quiero el módulo de Ensambles" href="https://diegogaona117.github.io/curso-de-solidworks-modulo-pieza-diego-gaona/modulo-ensamble.html">
         <div class="card-img-wrap">
             <img class="card-img" src="https://static.wixstatic.com/media/32c95b_6e8b28671a22438d83ee7dc289bbd44e~mv2.webp" alt="Ensamble" loading="lazy">
             <span class="card-badge badge-blue">Paso 3</span>
@@ -971,8 +991,8 @@
 </div>
 
 <!-- CARD 4 — destacada, meta final del camino -->
-<div class="grid" style="padding-top:0;">
-    <a class="card card-meta" href="https://diegogaona117.github.io/curso-de-solidworks-modulo-pieza-diego-gaona/simuladores-cswa.html">
+<div class="grid solo-con-sesion" style="padding-top:0;">
+    <a class="card card-meta" data-producto="cswa" data-compra="Hola Diego, quiero el Simulador CSWA" href="https://diegogaona117.github.io/curso-de-solidworks-modulo-pieza-diego-gaona/simuladores-cswa.html">
         <div class="card-img-wrap">
             <img class="card-img" src="https://static.wixstatic.com/media/32c95b_8912d1c812b54b9798b69fe6ac7bf1ae~mv2.webp" alt="Simulador CSWA" loading="lazy">
             <span class="card-badge badge-orange">Paso 4</span>
@@ -994,11 +1014,11 @@
 </div>
 
 <!-- SECCIÓN BONUS -->
-<div class="section-label">🎁 Bonus exclusivo</div>
-<div class="grid grid-bonus">
+<div class="section-label solo-con-sesion">🎁 Bonus exclusivo</div>
+<div class="grid grid-bonus solo-con-sesion">
 
     <!-- CARD BONUS -->
-    <a class="card card-bonus" href="https://drive.google.com/drive/u/0/folders/1LvlZVqsaqf-SNq8X1Drep8vGL9gv0kZO" target="_blank" rel="noopener">
+    <a class="card card-bonus" data-producto="bonus" data-compra="Hola Diego, quiero el acceso completo" href="https://drive.google.com/drive/u/0/folders/1LvlZVqsaqf-SNq8X1Drep8vGL9gv0kZO" target="_blank" rel="noopener">
         <div class="card-img-wrap">
             <img class="card-img" src="https://static.wixstatic.com/media/32c95b_331ce35ed17b40189995fd96455f06da~mv2.png" alt="Paquete de planos PDF para practicar" loading="lazy">
             <span class="card-badge badge-gold">Regalo</span>
@@ -1019,7 +1039,7 @@
     </a>
 
     <!-- CARD BONUS 2 — Proyecto Brazo Robótico -->
-    <a class="card card-bonus" href="https://diegogaona117.github.io/curso-de-solidworks-modulo-pieza-diego-gaona/Brazo_Robotico">
+    <a class="card card-bonus" data-producto="bonus" data-compra="Hola Diego, quiero el acceso completo" href="https://diegogaona117.github.io/curso-de-solidworks-modulo-pieza-diego-gaona/Brazo_Robotico">
         <div class="card-img-wrap">
             <img class="card-img" src="https://static.wixstatic.com/media/32c95b_30b47a359cda412baed1ecc460830f23~mv2.webp" alt="Proyecto Brazo Robótico" loading="lazy">
             <span class="card-badge badge-gold">Proyecto extra</span>
@@ -1040,7 +1060,7 @@
     </a>
 
     <!-- CARD BONUS 3 — Proyecto Bote de Basura -->
-<a class="card card-bonus" href="https://diegogaona117.github.io/curso-de-solidworks-modulo-pieza-diego-gaona/Bote_basura.html">
+<a class="card card-bonus" data-producto="bonus" data-compra="Hola Diego, quiero el acceso completo" href="https://diegogaona117.github.io/curso-de-solidworks-modulo-pieza-diego-gaona/Bote_basura.html">
     <div class="card-img-wrap">
         <img class="card-img" src="https://static.wixstatic.com/media/32c95b_05f48db8f4cc42bfba08eb24ed5f55e6~mv2.webp" alt="Proyecto Bote de Basura" loading="lazy">
         <span class="card-badge badge-gold">Proyecto extra</span>
@@ -1061,7 +1081,7 @@
 </a>
 
     <!-- CARD BONUS 4 — Introducción a visualize -->
-<a class="card card-bonus" href="https://diegogaona117.github.io/curso-de-solidworks-modulo-pieza-diego-gaona/Visualize.html"> <!-- No olvides actualizar este enlace -->
+<a class="card card-bonus" data-producto="bonus" data-compra="Hola Diego, quiero el acceso completo" href="https://diegogaona117.github.io/curso-de-solidworks-modulo-pieza-diego-gaona/Visualize.html"> <!-- No olvides actualizar este enlace -->
     <div class="card-img-wrap">
         <!-- Reemplaza el src con una imagen de un render finalizado -->
         <img class="card-img" src="https://static.wixstatic.com/media/32c95b_bd80573c4ddf496681b11ca56d24bb5c~mv2.webp" alt="Introducción a Visualize" loading="lazy">
@@ -1083,7 +1103,7 @@
 </a>
 
     <!-- CARD BONUS 5 — Introducción a FreeCad -->
-<a class="card card-bonus" href="https://diegogaona117.github.io/curso-de-solidworks-modulo-pieza-diego-gaona/freecad.html"> <!-- No olvides actualizar este enlace -->
+<a class="card card-bonus" data-producto="bonus" data-compra="Hola Diego, quiero el acceso completo" href="https://diegogaona117.github.io/curso-de-solidworks-modulo-pieza-diego-gaona/freecad.html"> <!-- No olvides actualizar este enlace -->
     <div class="card-img-wrap">
         <!-- Reemplaza el src con una imagen representativa de una pieza hecha en FreeCad -->
         <img class="card-img" src="https://static.wixstatic.com/media/32c95b_1d8948a5a4734730b485a1485f8a7ea7~mv2.webp" alt="Introducción a FreeCad" loading="lazy">
@@ -1193,13 +1213,56 @@
         const estado = (data.estado || '').toString().trim().toLowerCase();
 
         const sigueValida = data.ok && data.sesionValida && estado !== 'removido';
-        if (!sigueValida) cerrarSesion();
+        if (data.bloqueado) return; // bloqueo por intentos: NO sacar al alumno, esperar a la siguiente revisión
+        if (!sigueValida) { cerrarSesion(); return; }
+        if (data.productos !== undefined) {
+            const s = leerSesion();
+            if (s) {
+                s.productos = data.productos;
+                localStorage.setItem(SESION_KEY, JSON.stringify(s));
+                aplicarVista();
+            }
+        }
     } catch (e) {
         console.error('No se pudo revalidar la sesión:', e);
     }
 }
+    const TODOS = ['pieza', 'planos', 'ensamble', 'cswa', 'bonus'];
+
+    // "completo" y "prueba" = todo, igual que hoy (tus alumnos actuales no cambian)
+    function productosDe(sesion) {
+        if (!sesion) return [];
+        const est = String(sesion.estado || '').toLowerCase();
+        if (est === 'completo' || est === 'prueba') return TODOS;
+        let p = sesion.productos || [];
+        if (typeof p === 'string') p = p.split(',');
+        return p.map(x => String(x).trim().toLowerCase()).filter(Boolean);
+    }
+
+    function aplicarVista() {
+        const sesion = leerSesion();
+        const tiene = productosDe(sesion);
+        document.querySelectorAll('[data-producto]').forEach(card => {
+            const bloqueado = !!sesion && !tiene.includes(card.dataset.producto);
+            card.classList.toggle('bloqueado', bloqueado);
+            const btn = card.querySelector('.btn-card');
+            if (!btn) return;
+            if (bloqueado) { btn.dataset.orig = btn.dataset.orig || btn.textContent; btn.textContent = '🔒 Desbloquear →'; }
+            else if (btn.dataset.orig) { btn.textContent = btn.dataset.orig; }
+        });
+    }
+
+    // Tarjeta bloqueada: abre WhatsApp para comprar ese módulo
+    document.addEventListener('click', e => {
+        const card = e.target.closest('.card.bloqueado');
+        if (!card) return;
+        e.preventDefault();
+        window.open('https://wa.me/5214621579719?text=' + encodeURIComponent(card.dataset.compra || 'Hola Diego, quiero más información'), '_blank', 'noopener');
+    });
+
     document.addEventListener('DOMContentLoaded', () => {
         actualizarBotonSesion();
+        aplicarVista();
         revalidarSesionServidor();                          // al cargar la página
         setInterval(revalidarSesionServidor, REVALIDAR_CADA_MS); // y cada 5 minutos mientras esté abierta
     });
