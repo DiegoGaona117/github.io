@@ -219,7 +219,7 @@
       </button>
 
       <hr class="divider" />
-      <p class="help">¿No tienes acceso? <a href="https://wa.me/5214621579719?text=Hola%2C%20no%20puedo%20acceder%20al%20curso" target="_blank" rel="noopener" style="color:#185fa5; text-decoration: underline;">Contacta al administrador del curso</a>.</p>
+      <p class="help">¿No tienes acceso? <a href="https://wa.me/524621579719?text=Hola%2C%20no%20puedo%20acceder%20al%20curso" target="_blank" rel="noopener" style="color:#185fa5; text-decoration: underline;">Contacta al administrador del curso</a>.</p>
     </div>
 
     <!-- ── VISTA 2: Código de verificación (enviado por correo) ── -->
@@ -263,14 +263,14 @@
     //  CONFIGURACIÓN GENERAL
     // ================================================================
     const WEBHOOK_URL   = 'https://script.google.com/macros/s/AKfycbxEbbDW-MwWJQSorzOfWovtWb4YPGWaLp2XTMFgNPCuMI1qoTQZVgWh_W14qOJ8QoK3_g/exec';
-    const REDIRECT_URL  = 'https://diegogaona117.github.io/curso-de-solidworks-modulo-pieza-diego-gaona/mis-cursos.html';
+    const REDIRECT_URL  = 'https://app.cursodiegogaona.com/';
     const GEO_URL        = 'https://get.geojs.io/v1/ip/geo.json';
     const SESSION_KEY    = 'dg_sesion';
     const SESSION_DAYS   = 30;
 
     // Estados que SÍ dan acceso. Ajusta esta lista según los valores
     // que use tu hoja/base de datos (por ejemplo: "completo", "prueba").
-    const ESTADOS_PERMITIDOS = ['completo', 'prueba'];
+    const ESTADOS_PERMITIDOS = ['completo', 'prueba', 'parcial'];
 
     // ================================================================
     //  REFERENCIAS AL HTML
@@ -515,15 +515,18 @@
 
         const estado = (data.estado || '').toString().trim().toLowerCase();
 
-        if (data.ok && ESTADOS_PERMITIDOS.includes(estado)) {
+                if (data.ok && ESTADOS_PERMITIDOS.includes(estado)) {
           pendiente.email = email;
           pendiente.geo   = geo;
           mostrarVistaCodigo(email);
-          // Si el usuario vuelve a este paso más tarde y pide otro
-          // código antes de tiempo, ya se arranca el cooldown ahí.
         } else if (data.cooldown) {
-          showError(data.mensaje || 'Ya tienes un código pendiente. Espera unos minutos.');
-          emailEl.focus();
+          // Ya hay un código pendiente: en vez de bloquear al usuario,
+          // lo llevamos a la pantalla del código para que pueda escribirlo.
+          pendiente.email = email;
+          pendiente.geo   = geo;
+          mostrarVistaCodigo(email);
+          showCodeInfo('Ya te enviamos un código hace poco. Si ya te llegó, escríbelo aquí. Puedes pedir otro más adelante.');
+          iniciarCooldownReenviar(data.esperaSegundos || 60);
         } else {
           showError(data.mensaje || 'Correo no encontrado o sin acceso activo.');
           emailEl.focus();
