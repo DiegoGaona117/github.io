@@ -358,7 +358,7 @@
           const data = await res.json();
           const estado = (data.estado || '').toString().trim().toLowerCase();
 
-          if (data.ok && ESTADOS_PERMITIDOS.includes(estado) && data.sesionValida) {
+                  if (data.ok) {
             redirigirSesionValida();
           } else {
             localStorage.removeItem(SESSION_KEY);
