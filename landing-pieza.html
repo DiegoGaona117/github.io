@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aprende a crear tus propias piezas en SolidWorks — Curso Diego Gaona</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%232563eb'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-size='52' font-family='sans-serif' font-weight='bold' fill='white'%3EDG%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Modela piezas en SolidWorks desde planos reales: 90 videos y más de 35 ejercicios con plano.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fa;--surface:#ffffff;--text:#14213d;--dim:#4a5670;--line:#1a4d8c;--border:#14213d24;--cta:#2563eb;--ctatext:#ffffff;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font-family:'Sora',system-ui,sans-serif;line-height:1.65;font-size:16px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.hero{padding:40px 0 8px;text-align:center}
+h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.15;letter-spacing:-.03em;font-weight:700}
+.lead{margin:14px auto 0;max-width:52ch;color:var(--dim);font-size:1.08rem}
+.video{position:relative;width:100%;aspect-ratio:16/9;margin-top:28px;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--dim);padding:20px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:10px;font-weight:600;text-decoration:none;font-size:1.02rem;border:2px solid transparent}
+.btn-main{background:var(--cta);color:var(--ctatext)}
+.btn-main::before{content:"";width:22px;height:22px;margin-right:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='20' r='1.4'/%3E%3Ccircle cx='18' cy='20' r='1.4'/%3E%3Cpath d='M2 3h3l2.7 11.2a1.5 1.5 0 0 0 1.5 1.1h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7H6'/%3E%3C/svg%3E") center/contain no-repeat}
+.btn-main:hover{filter:brightness(1.08)}
+.btn-line{border-color:var(--line);color:var(--text)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--line);outline-offset:3px}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin-top:28px;color:var(--dim);font-size:.95rem}
+.facts b{color:var(--text)}
+.price{margin-top:16px;color:var(--dim)}
+.price b{color:var(--text);font-size:1.5rem;letter-spacing:-.02em}
+section{padding:48px 0 0}
+h2{font-size:clamp(1.35rem,3.6vw,1.8rem);line-height:1.25;letter-spacing:-.02em;margin-bottom:16px}
+ul.can{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.can li{padding:12px 0 12px 30px;border-bottom:1px solid var(--border);position:relative}
+.can li::before{content:"";position:absolute;left:3px;top:19px;width:13px;height:7px;border-left:3px solid var(--line);border-bottom:3px solid var(--line);transform:rotate(-45deg)}
+details{border-bottom:1px solid var(--border)}
+summary{cursor:pointer;list-style:none;padding:16px 0;display:flex;justify-content:space-between;gap:12px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--line);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding-bottom:16px;color:var(--dim)}
+.about{display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:center}
+.avatar{position:relative;width:140px;height:140px;border-radius:50%;border:3px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:2.4rem;font-weight:700;color:var(--line);overflow:hidden}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.stats{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.stats li{padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--dim);font-size:.92rem;line-height:1.35}
+.stats b{display:block;color:var(--text);font-size:1.4rem;letter-spacing:-.02em}
+.end{text-align:center;padding:56px 0 110px}
+.end p{color:var(--dim);margin-top:8px}
+.sticky{display:none}
+@media (max-width:700px){
+  .can{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .avatar{width:110px;height:110px;font-size:1.9rem}
+  .btns{display:none}
+  .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 70%,transparent);z-index:10}
+  .sticky .btn{width:100%;min-height:50px;border-radius:12px;box-shadow:0 8px 22px #2563eb4d}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Aprende a crear tus propias piezas en SolidWorks</h1>
+    <p class="lead">Aquí aprendes paso a paso, desde cero, con planos reales.</p>
+
+    <!-- VIDEO: pega aquí el enlace de tu video (YouTube o Google Drive) -->
+    <div class="video" id="video"><div class="empty">Video de presentación</div></div>
+
+    <div class="btns">
+      <a class="btn btn-main" href="https://wa.me/5214621579719?text=Hola,%20quiero%20inscribirme%20al%20curso%20de%20SolidWorks%20para%20aprender%20a%20crear%20mis%20piezas%20desde%20cero." target="_blank" rel="noopener">Quiero el curso</a>
+    </div>
+    <p class="price"><b>$100 MXN</b> + IVA<br>Pagas una vez y accedes cuando quieras, sin vencimiento.</p>
+    <p class="facts"><span><b>90</b> videos</span><span><b>+35</b> ejercicios con plano</span><span><b>17</b> prácticas</span><span><b>2</b> proyectos reales</span></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Qué vas a aprender</h2>
+    <ul class="can">
+      <li>Leer un plano y modelarlo en 3D</li>
+      <li>Croquis con cotas y relaciones</li>
+      <li>Extruir, cortar, revolución y barrido</li>
+      <li>Nervios, chaflanes y vaciados</li>
+      <li>Matrices y agujeros con asistente</li>
+      <li>Corregir y editar tus piezas</li>
+      <li>Asignar material y comprobar tu pieza</li>
+      <li>Geometría de referencia y variables globales</li>
+    </ul>
+  </section>
+
+  <section class="about">
+    <div class="avatar">DG<img src="https://static.wixstatic.com/media/32c95b_6e097eebd8fc40a393329631b8189846~mv2.webp" alt="Diego Gaona" onerror="this.remove()"></div>
+    <div>
+      <h2>Quién soy</h2>
+      <p style="color:var(--dim)">Soy Diego Gaona, profesor y creador de este curso.</p>
+      <ul class="stats">
+        <li><b>18</b>años como profesor</li>
+        <li><b>12</b>años con SolidWorks</li>
+        <li><b>+19,000</b>estudiantes</li>
+        <li><b>+83 mil</b>suscriptores en YouTube</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Necesito experiencia?</summary><p>No. El curso empieza desde cero, con la interfaz y los movimientos básicos.</p></details>
+    <details><summary>¿Qué necesito para tomar el curso?</summary><p>Una computadora con SolidWorks instalado, para practicar cada ejercicio mientras ves los videos.</p></details>
+    <details><summary>¿Qué temas técnicos cubre?</summary><p>Croquis con cotas y relaciones geométricas; operaciones de revolución, barrido, nervio, chaflán y vaciado; matrices lineales y circulares; asistente para taladro; geometría de referencia y variables globales; texto, ángulo de salida y vistas de sección.</p></details>
+    <details><summary>¿Qué incluye el módulo?</summary><p>90 videos paso a paso, más de 35 ejercicios con plano descargable, 17 prácticas y 2 proyectos reales.</p></details>
+    <details><summary>¿Puedo verlo desde el celular?</summary><p>Puedes abrirlo, pero está pensado para computadora, que es donde trabajas con SolidWorks.</p></details>
+    <details><summary>¿Este módulo prepara para la certificación CSWA?</summary><p>Es el inicio de tu preparación. Aquí dominas el diseño de piezas, la base sobre la que después te preparas para la certificación CSWA.</p></details>
+    <details><summary>¿Pago una sola vez? ¿Hasta cuándo puedo verlo?</summary><p>Pagas una sola vez y el curso es tuyo: puedes verlo cuando quieras y las veces que quieras, sin fecha de vencimiento. No hay mensualidades.</p></details>
+    <details><summary>¿Cómo me inscribo?</summary><p>El precio es de $100 MXN + IVA. Escríbenos por WhatsApp y te compartimos los pasos para tu acceso.</p></details>
+  </section>
+
+  <div class="end">
+    <h2>Empieza hoy</h2>
+    <p class="price"><b>$100 MXN</b> + IVA<br>Pagas una vez y accedes cuando quieras, sin vencimiento.</p>
+    <div class="btns"><a class="btn btn-main" href="https://wa.me/5214621579719?text=Hola,%20quiero%20inscribirme%20al%20curso%20de%20SolidWorks%20para%20aprender%20a%20crear%20mis%20piezas%20desde%20cero." target="_blank" rel="noopener">Quiero el curso</a></div>
+  </div>
+</main>
+
+<div class="sticky"><a class="btn btn-main" href="https://wa.me/5214621579719?text=Hola,%20quiero%20inscribirme%20al%20curso%20de%20SolidWorks%20para%20aprender%20a%20crear%20mis%20piezas%20desde%20cero." target="_blank" rel="noopener">Quiero el curso</a></div>
+
+<script>
+// Pega aquí el enlace de tu video (YouTube o Google Drive). Si lo dejas vacío se muestra el recuadro.
+var VIDEO_URL = "";
+
+(function(){
+  if(!VIDEO_URL) return;
+  var u = VIDEO_URL, src = u, m;
+  if((m = u.match(/[?&]v=([\w-]{11})/)) || (m = u.match(/youtu\.be\/([\w-]{11})/))) src = "https://www.youtube.com/embed/" + m[1] + "?rel=0&modestbranding=1";
+  else if((m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))) src = "https://drive.google.com/file/d/" + m[1] + "/preview";
+  var f = document.createElement("iframe");
+  f.src = src; f.allow = "fullscreen; autoplay"; f.allowFullscreen = true; f.title = "Video de presentación";
+  document.getElementById("video").replaceChildren(f);
+})();
+</script>
+</body>
+</html>
