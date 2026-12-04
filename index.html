@@ -591,6 +591,19 @@
             gap: 5px;
         }
 
+        .card.bloqueado .card-img-wrap::after {
+    content: '🔒';
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    padding: 4px 8px;
+    border-radius: 99px;
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
         .btn-primary { background: var(--accent); color: #fff; }
         .btn-primary:hover { background: #2563eb; }
         .btn-orange  { background: var(--orange); color: #fff; }
