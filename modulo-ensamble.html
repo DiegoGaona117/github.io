@@ -823,15 +823,29 @@ function getSessionEstado() {
         if (!raw) return null;
         const { estado, expira } = JSON.parse(raw);
         if (expira && Date.now() > expira) return null;
-        return estado || null;
+        return (estado || '').toString().trim().toLowerCase() || null;
     } catch {
         return null;
     }
 }
 
+function getProductos() {
+    try {
+        const raw = localStorage.getItem('dg_sesion');
+        if (!raw) return [];
+        let p = JSON.parse(raw).productos || [];
+        if (typeof p === 'string') p = p.split(',');
+        return p.map(x => String(x).trim().toLowerCase()).filter(Boolean);
+    } catch {
+        return [];
+    }
+}
+
 function sesionValida() {
     const estado = getSessionEstado();
-    return estado === 'activo' || estado === 'completo';
+    if (estado === 'activo' || estado === 'completo') return true;
+    if (estado === 'parcial') return getProductos().includes(MODULO_ID);
+    return false;
 }
 
 function renderPaywall(el) {
@@ -1250,12 +1264,15 @@ async function revalidarSesion() {
             return;
         }
 
-        const estadoAnterior = sesion.estado;
+               const estadoAnterior = sesion.estado;
+        const productosNuevos = (data.productos || '').toString();
+        const productosAnteriores = (sesion.productos || '').toString();
 
-        if (estado && estado !== estadoAnterior) {
+        if ((estado && estado !== estadoAnterior) || productosNuevos !== productosAnteriores) {
             const nuevaSesion = {
                 ...sesion,
                 estado: estado,
+                productos: productosNuevos,
                 expira: Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000
             };
             localStorage.setItem('dg_sesion', JSON.stringify(nuevaSesion));
