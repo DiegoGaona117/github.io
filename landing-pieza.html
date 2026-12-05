@@ -6,8 +6,10 @@
 <title>Aprende a crear tus propias piezas en SolidWorks — Curso Diego Gaona</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%232563eb'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-size='52' font-family='sans-serif' font-weight='bold' fill='white'%3EDG%3C/text%3E%3C/svg%3E">
 <meta name="description" content="Modela piezas en SolidWorks desde planos reales: 90 videos y más de 35 ejercicios con plano.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
-  <!-- Meta Pixel -->
+<!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -17,21 +19,28 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-
 fbq('init', '373277814132384');
 fbq('track', 'PageView');
 </script>
-<noscript>
-<img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=373277814132384&ev=PageView&noscript=1"/>
-</noscript>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=373277814132384&ev=PageView&noscript=1"/></noscript>
 <!-- End Meta Pixel -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RN68VLQLTW"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-RN68VLQLTW');
+</script>
+<!-- End Google tag -->
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--text:#14213d;--dim:#4a5670;--line:#1a4d8c;--border:#14213d24;--cta:#2563eb;--ctatext:#ffffff;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+summary{min-height:52px;align-items:center}
 *,*::before,*::after{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--text);font-family:'Sora',system-ui,sans-serif;line-height:1.65;font-size:16px}
 .wrap{max-width:880px;margin:0 auto;padding:0 20px}
@@ -40,23 +49,20 @@ h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.15;letter-spacing:-.03em;fon
 .lead{margin:14px auto 0;max-width:52ch;color:var(--dim);font-size:1.08rem}
 .video{position:relative;width:100%;aspect-ratio:16/9;margin-top:28px;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.video .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--dim);padding:20px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:10px;font-weight:600;text-decoration:none;font-size:1.02rem;border:2px solid transparent}
 .btn-main{background:var(--cta);color:var(--ctatext)}
 .btn-main::before{content:"";width:22px;height:22px;margin-right:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='20' r='1.4'/%3E%3Ccircle cx='18' cy='20' r='1.4'/%3E%3Cpath d='M2 3h3l2.7 11.2a1.5 1.5 0 0 0 1.5 1.1h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7H6'/%3E%3C/svg%3E") center/contain no-repeat}
 .btn-main:hover{filter:brightness(1.08)}
-.btn-line{border-color:var(--line);color:var(--text)}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--line);outline-offset:3px}
-.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin-top:28px;color:var(--dim);font-size:.95rem}
-.facts b{color:var(--text)}
 .price{margin-top:16px;color:var(--dim)}
 .price b{color:var(--text);font-size:1.5rem;letter-spacing:-.02em}
 section{padding:48px 0 0}
 h2{font-size:clamp(1.35rem,3.6vw,1.8rem);line-height:1.25;letter-spacing:-.02em;margin-bottom:16px}
-ul.can{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
-.can li{padding:12px 0 12px 30px;border-bottom:1px solid var(--border);position:relative}
-.can li::before{content:"";position:absolute;left:3px;top:19px;width:13px;height:7px;border-left:3px solid var(--line);border-bottom:3px solid var(--line);transform:rotate(-45deg)}
+ol.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
+.steps li{min-width:0;counter-increment:s;padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--dim);font-size:.95rem;line-height:1.45}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;margin-bottom:10px;border-radius:50%;background:var(--cta);color:var(--ctatext);font-weight:700;font-size:.9rem}
+.steps b{display:block;color:var(--text);margin-bottom:2px}
 details{border-bottom:1px solid var(--border)}
 summary{cursor:pointer;list-style:none;padding:16px 0;display:flex;justify-content:space-between;gap:12px;font-weight:600}
 summary::-webkit-details-marker{display:none}
@@ -69,17 +75,81 @@ details p{padding-bottom:16px;color:var(--dim)}
 .stats{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .stats li{padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--dim);font-size:.92rem;line-height:1.35}
 .stats b{display:block;color:var(--text);font-size:1.4rem;letter-spacing:-.02em}
-.end{text-align:center;padding:56px 0 110px}
-.end p{color:var(--dim);margin-top:8px}
+.help{text-align:center;padding:36px 0 110px;color:var(--dim);font-size:.92rem}
+.help a{color:var(--line);font-weight:600}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sticky.off{display:none!important}
 .sticky{display:none}
 @media (max-width:700px){
-  .can{grid-template-columns:1fr}
+  .wrap{padding:0 16px}
+  .hero{padding:20px 0 4px}
+  h1{font-size:1.75rem}
+  .lead{font-size:1rem;margin-top:10px}
+  .video{margin-top:18px;border-radius:12px}
+  .price{margin-top:14px}
+  section{padding-top:36px}
+  h2{margin-bottom:12px}
+  .steps{gap:10px}
+  .steps li{display:grid;grid-template-columns:30px 1fr;column-gap:12px;align-items:start;padding:14px}
+  .steps li::before{margin:0;grid-row:1 / span 2}
+  .steps b{margin:0}
+  .stats b{font-size:1.2rem}
+  .help{padding:28px 0 120px}
+  ol.steps{grid-template-columns:1fr}
   .about{grid-template-columns:1fr;justify-items:center;text-align:center}
   .avatar{width:110px;height:110px;font-size:1.9rem}
   .btns{display:none}
   .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 70%,transparent);z-index:10}
   .sticky .btn{width:100%;min-height:50px;border-radius:12px;box-shadow:0 8px 22px #2563eb4d}
 }
+.pay{padding-bottom:48px}
+.card{max-width:460px;margin:0 auto;padding:18px;background:var(--surface);border:2px solid var(--line);border-radius:16px}
+.card h2{font-size:1.15rem;margin:0 0 10px;text-align:center}
+.incl{list-style:none;padding:0;margin:0 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:.84rem;line-height:1.3;color:var(--dim)}
+.incl li{position:relative;padding-left:20px}
+.incl li::before{content:"";position:absolute;left:2px;top:5px;width:10px;height:5px;border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(-45deg)}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.total span{color:var(--dim);font-size:.9rem;line-height:1.3}
+.total small{display:block;font-size:.76rem}
+.total b{font-size:1.6rem;letter-spacing:-.03em;white-space:nowrap}
+.bt{font-size:.82rem;color:var(--dim);margin:12px 0 6px;font-weight:600}
+.bank{display:grid;grid-template-columns:1fr 1fr;margin:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;text-align:left}
+.bank>div{padding:7px 12px;border-bottom:1px solid var(--border);min-width:0}
+.bank>div:first-child{border-right:1px solid var(--border)}
+.bank>div:last-child{border-bottom:0}
+.bank .full{grid-column:1/-1}
+.bank dt{color:var(--dim);font-size:.72rem;line-height:1.2}
+.bank dd{margin:0;font-weight:600;font-size:.9rem;overflow-wrap:anywhere}
+.bank .clabe{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center}
+.bank .clabe dd{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.copy{grid-column:2;grid-row:1 / span 2;min-height:40px;padding:0 14px;border-radius:8px;border:2px solid var(--line);background:transparent;color:var(--line);font:600 .88rem 'Sora',system-ui,sans-serif;cursor:pointer}
+.copy.ok{background:var(--line);color:#fff}
+.after{margin:10px 0 0;font-size:.82rem;color:var(--dim);text-align:center}
+.btn-pay{width:100%;margin-top:10px;min-height:52px;padding:0 12px;text-align:center}
+ul.rev{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rev li{display:flex;flex-direction:column;padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.stars{color:#d97706;letter-spacing:2px;font-size:1rem;line-height:1;margin:0 0 10px}
+.rev blockquote{margin:0 0 12px;color:var(--text);font-size:.92rem;line-height:1.5;flex:1}
+.btn-pay::before{display:none}
+.bank .nombre dd{letter-spacing:0;font-variant-numeric:normal}
+@media (max-width:700px){ul.rev{grid-template-columns:1fr;gap:10px}.rev li{min-width:0}}
+ol.path{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;counter-reset:p}
+.path li{counter-increment:p;display:grid;grid-template-columns:30px 1fr;column-gap:12px;align-items:start;padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);min-width:0}
+.path li::before{content:counter(p);grid-row:1 / span 2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--cta);color:var(--ctatext);font-weight:700;font-size:.9rem}
+.path b{display:block;font-size:.98rem;line-height:1.3}
+.path span{display:block;margin-top:2px;color:var(--dim);font-size:.88rem;line-height:1.45}
+.pathnote{margin-top:12px;color:var(--dim);font-size:.9rem;text-align:center}
+@media (max-width:700px){ol.path{grid-template-columns:1fr;gap:10px}.path li{padding:12px}}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px auto 0;max-width:640px}
+.facts span{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 6px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--dim);font-size:.8rem;line-height:1.25;text-align:center}
+.facts b{display:block;color:var(--line);font-size:1.45rem;line-height:1.1;letter-spacing:-.02em;margin-bottom:2px}
+@media (max-width:700px){.facts{gap:6px;margin-top:16px}.facts span{padding:8px 4px;font-size:.7rem}.facts b{font-size:1.2rem}}
+.rev cite{display:flex;align-items:center;gap:10px;font-style:normal}
+.rev .av{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--bg);border:1px solid var(--border);color:var(--line);font-weight:700;font-size:1rem;overflow:hidden}
+.rev .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rev .who{font-weight:600;font-size:.88rem;line-height:1.3}
+.rev .who span{display:block;font-weight:400;color:var(--dim);font-size:.78rem}
 </style>
 </head>
 <body>
@@ -88,37 +158,43 @@ details p{padding-bottom:16px;color:var(--dim)}
   <div class="wrap">
     <h1>Aprende a crear tus propias piezas en SolidWorks</h1>
     <p class="lead">Aquí aprendes paso a paso, desde cero, con planos reales.</p>
-    
-<div class="video" id="video">
-  <iframe
-    src="https://www.youtube.com/embed/PPIvSf-AkH8"
-    title="Video de presentación"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-    allowfullscreen
-  ></iframe>
-</div>
-    
-    <div class="btns">
-      <a class="btn btn-main" href="https://wa.me/5214621579719?text=Hola,%20quiero%20inscribirme%20al%20curso%20de%20SolidWorks%20para%20aprender%20a%20crear%20mis%20piezas%20desde%20cero." target="_blank" rel="noopener">Quiero el curso</a>
+
+    <div class="video" id="video">
+      <iframe
+        src="https://www.youtube.com/embed/PPIvSf-AkH8"
+        title="Video de presentación"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+      ></iframe>
     </div>
-    <p class="price"><b>$116 MXN</b><br>Pagas una vez y accedes cuando quieras, sin vencimiento.</p>
-    <p class="facts"><span><b>90</b> videos</span><span><b>+35</b> ejercicios con plano</span><span><b>17</b> prácticas</span><span><b>2</b> proyectos reales</span></p>
+
+    <div class="btns">
+      <a class="btn btn-main" href="#pago" onclick="fbq('track','AddToCart')">Comprar curso</a>
+    </div>
+    <p class="price"><b>$116 MXN</b> (IVA incluido)<br>Pagas una vez y accedes cuando quieras, sin vencimiento.</p>
+    <div class="facts"><span><b>90</b>videos</span><span><b>+35</b>ejercicios con plano</span><span><b>17</b>prácticas</span><span><b>∞</b>acceso de por vida</span></div>
   </div>
 </header>
 
 <main class="wrap">
   <section>
-    <h2>Qué vas a aprender</h2>
-    <ul class="can">
-      <li>Leer un plano y modelarlo en 3D</li>
-      <li>Croquis con cotas y relaciones</li>
-      <li>Extruir, cortar, revolución y barrido</li>
-      <li>Nervios, chaflanes y vaciados</li>
-      <li>Matrices y agujeros con asistente</li>
-      <li>Corregir y editar tus piezas</li>
-      <li>Asignar material y comprobar tu pieza</li>
-      <li>Geometría de referencia y variables globales</li>
-    </ul>
+    <h2>Qué vas a aprender, paso a paso</h2>
+    <ol class="path">
+      <li><b>Empiezas desde cero</b><span>Conoces la interfaz y los movimientos básicos, y aprendes a leer un plano.</span></li>
+      <li><b>Dibujas tu croquis</b><span>Croquis con cotas y relaciones, la base de cada pieza que modelas.</span></li>
+      <li><b>Le das forma en 3D</b><span>Extruir, cortar, revolución y barrido; nervios, chaflanes y vaciados.</span></li>
+      <li><b>Afinas y compruebas tu pieza</b><span>Matrices, agujeros con asistente, variables globales, material y cómo corregir tus piezas.</span></li>
+    </ol>
+    <p class="pathnote">Los ejercicios con plano van subiendo de dificultad, y en cada clase aprendes algo nuevo.</p>
+  </section>
+
+  <section>
+    <h2>Cómo recibes tu acceso</h2>
+    <ol class="steps">
+      <li><b>Da clic en comprar</b>Revisa lo que incluye y tu total en la ficha de pago.</li>
+      <li><b>Haz tu transferencia</b>$116 MXN, una sola vez. Sin mensualidades.</li>
+      <li><b>Envía tu comprobante</b>Mándalo por WhatsApp con tu correo Gmail y recibe tu acceso.</li>
+    </ol>
   </section>
 
   <section class="about">
@@ -136,39 +212,64 @@ details p{padding-bottom:16px;color:var(--dim)}
   </section>
 
   <section>
+    <h2>Lo que dicen mis alumnos</h2>
+    <ul class="rev">
+      <li><p class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Increíble curso, aprendí muchísimo y súper rápido. No paro de aprender. ¡Recomiendo mucho el curso!”</blockquote><cite><span class="av">S<img src="https://lh3.googleusercontent.com/a-/ALV-UjVAdkpiym9LanNpWQ2ROO1UmjG5yeEpoAu8lkfM4aXrYK80olGp=w96-h96-p-rp-mo-br100" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="who">Santiago S.<span>Reseña en Google Maps</span></span></cite></li>
+      <li><p class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Excelente curso, aprendes rapidísimo. Yo tenía cero conocimiento y me ayudó bastante a entender la plataforma y las herramientas. Excelente atención por parte de Diego también. No se arrepentirán.”</blockquote><cite><span class="av">M<img src="https://lh3.googleusercontent.com/a-/ALV-UjVETLaari-CsrLsFGlS-QnFcbBPSuCZa9hgpHidCI0OD4Xk2n-Y=w96-h96-p-rp-mo-br100" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="who">Martín T.<span>Reseña en Google Maps</span></span></cite></li>
+      <li><p class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>“Gracias Diego, el curso me ha ayudado mucho. Sigo practicando para que mi desempeño sea más eficiente. Lo recomiendo al 100%.”</blockquote><cite><span class="av">O<img src="https://lh3.googleusercontent.com/a-/ALV-UjVcAP4To9OY0yWkPrbqy9irr_H07CFjD9nzHIey196fWMl9s-9H=w96-h96-p-rp-mo-br100" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="who">Omar S.<span>Reseña en Google Maps</span></span></cite></li>
+    </ul>
+  </section>
+
+  <section>
     <h2>Preguntas frecuentes</h2>
     <details><summary>¿Necesito experiencia?</summary><p>No. El curso empieza desde cero, con la interfaz y los movimientos básicos.</p></details>
     <details><summary>¿Qué necesito para tomar el curso?</summary><p>Una computadora con SolidWorks instalado, para practicar cada ejercicio mientras ves los videos.</p></details>
-    <details><summary>¿Qué temas técnicos cubre?</summary><p>Croquis con cotas y relaciones geométricas; operaciones de revolución, barrido, nervio, chaflán y vaciado; matrices lineales y circulares; asistente para taladro; geometría de referencia y variables globales; texto, ángulo de salida y vistas de sección.</p></details>
-    <details><summary>¿Qué incluye el módulo?</summary><p>90 videos paso a paso, más de 35 ejercicios con plano descargable, 17 prácticas y 2 proyectos reales.</p></details>
-    <details><summary>¿Puedo verlo desde el celular?</summary><p>Puedes abrirlo, pero está pensado para computadora, que es donde trabajas con SolidWorks.</p></details>
-    <details><summary>¿Este módulo prepara para la certificación CSWA?</summary><p>Es el inicio de tu preparación. Aquí dominas el diseño de piezas, la base sobre la que después te preparas para la certificación CSWA.</p></details>
+    <details><summary>¿Qué incluye?</summary><p>90 videos paso a paso, más de 35 ejercicios con plano descargable y 17 prácticas para aplicar lo que aprendes.</p></details>
     <details><summary>¿Pago una sola vez? ¿Hasta cuándo puedo verlo?</summary><p>Pagas una sola vez y el curso es tuyo: puedes verlo cuando quieras y las veces que quieras, sin fecha de vencimiento. No hay mensualidades.</p></details>
-    <details><summary>¿Cómo me inscribo?</summary><p>El precio es de $116 MXN. Escríbenos por WhatsApp y te compartimos los pasos para tu acceso.</p></details>
+    <details><summary>¿Cómo me inscribo?</summary><p>El precio es de $116 MXN (IVA incluido). Das clic en comprar, haces tu transferencia por $116 MXN y envías tu comprobante y tu correo Gmail por WhatsApp para recibir tu acceso.</p></details>
+    <details><summary>¿Este curso prepara para la certificación CSWA?</summary><p>Es el inicio de tu preparación. Aquí dominas el diseño de piezas, la base sobre la que después te preparas para la certificación CSWA.</p></details>
+    <details><summary>¿Puedo verlo desde el celular?</summary><p>Puedes abrirlo, pero está pensado para computadora, que es donde trabajas con SolidWorks.</p></details>
   </section>
 
-  <div class="end">
-    <h2>Empieza hoy</h2>
-    <p class="price"><b>$100 MXN</b> + IVA<br>Pagas una vez y accedes cuando quieras, sin vencimiento.</p>
-    <div class="btns"><a class="btn btn-main" href="https://wa.me/5214621579719?text=Hola,%20quiero%20inscribirme%20al%20curso%20de%20SolidWorks%20para%20aprender%20a%20crear%20mis%20piezas%20desde%20cero." target="_blank" rel="noopener">Quiero el curso</a></div>
-  </div>
-</main>
+  <section class="pay" id="pago">
+    <div class="card">
+      <h2>Tu compra</h2>
+      <ul class="incl">
+        <li>90 videos paso a paso</li>
+        <li>+35 ejercicios con plano</li>
+        <li>17 prácticas</li>
+        <li>Acceso de por vida</li>
+      </ul>
+      <div class="total"><span>Total a pagar<small>IVA incluido · pago único</small></span><b>$116 MXN</b></div>
+      <p class="bt">Paga por transferencia bancaria</p>
+      <dl class="bank">
+        <div><dt>Banco</dt><dd>BBVA</dd></div>
+        <div><dt>Concepto</dt><dd>Curso</dd></div>
+        <div class="full clabe nombre"><dt>Beneficiario</dt><dd id="benef">Diego Armando Gaona Ramírez</dd><button type="button" class="copy" data-copy="benef">Copiar</button></div>
+        <div class="full clabe"><dt>CLABE</dt><dd id="clabe">012210028972966223</dd><button type="button" class="copy" data-copy="clabe">Copiar</button></div>
+      </dl>
+      <a class="btn btn-main btn-pay" href="https://wa.me/5214621579719?text=Hola,%20ya%20pagu%C3%A9%20el%20curso%20de%20SolidWorks.%20Te%20env%C3%ADo%20mi%20comprobante%20y%20mi%20correo%20Gmail%3A%20" target="_blank" rel="noopener" onclick="fbq('track','Contact');gtag('event','generate_lead')">Ya pagué: enviar comprobante</a>
+      <p class="after">Envía tu comprobante y tu correo Gmail.</p>
+    </div>
+  </section>
+  </main>
 
-<div class="sticky"><a class="btn btn-main" href="https://wa.me/5214621579719?text=Hola,%20quiero%20inscribirme%20al%20curso%20de%20SolidWorks%20para%20aprender%20a%20crear%20mis%20piezas%20desde%20cero." target="_blank" rel="noopener">Quiero el curso</a></div>
+<div class="sticky"><a class="btn btn-main" href="#pago" onclick="fbq('track','AddToCart')">Comprar curso · $116 MXN</a></div>
 
 <script>
-// Pega aquí el enlace de tu video (YouTube o Google Drive). Si lo dejas vacío se muestra el recuadro.
-var VIDEO_URL = "";
-
-(function(){
-  if(!VIDEO_URL) return;
-  var u = VIDEO_URL, src = u, m;
-  if((m = u.match(/[?&]v=([\w-]{11})/)) || (m = u.match(/youtu\.be\/([\w-]{11})/))) src = "https://www.youtube.com/embed/" + m[1] + "?rel=0&modestbranding=1";
-  else if((m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))) src = "https://drive.google.com/file/d/" + m[1] + "/preview";
-  var f = document.createElement("iframe");
-  f.src = src; f.allow = "fullscreen; autoplay"; f.allowFullscreen = true; f.title = "Video de presentación";
-  document.getElementById("video").replaceChildren(f);
-})();
+(function(){var p=document.getElementById("pago"),b=document.querySelector(".sticky");
+if(!p||!b||!("IntersectionObserver" in window))return;
+new IntersectionObserver(function(e){b.classList.toggle("off",e[0].isIntersecting)}).observe(p);})();
+</script>
+<script>
+document.querySelectorAll(".copy").forEach(function(b){
+  b.addEventListener("click",function(){
+    var t=document.getElementById(b.dataset.copy).textContent.trim();
+    var done=function(){b.textContent="¡Copiado!";b.classList.add("ok");setTimeout(function(){b.textContent="Copiar";b.classList.remove("ok")},2000)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){})}
+    else{var r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));var x=getSelection();x.removeAllRanges();x.addRange(r);try{document.execCommand("copy");done()}catch(e){}}
+  });
+});
 </script>
 </body>
 </html>
