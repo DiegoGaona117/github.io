@@ -47,7 +47,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #25d366;outline-offset:2p
 .cb-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cb-t b{display:block;font-size:1rem;line-height:1.2}
 .cb-t span{display:block;font-size:.76rem;opacity:.85}
-.cb-list{flex:1;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding:14px 12px}
+.cb-list{flex:1;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding:14px 12px calc(14px + env(safe-area-inset-bottom,0px))}
 .b{position:relative;max-width:90%;padding:10px 13px 6px;border-radius:10px;font-size:.95rem;line-height:1.55;animation:pop .22s ease-out;box-shadow:0 1px 1px #0000002b;white-space:pre-line;color:#111b21}
 .b strong{font-weight:700}
 .b time{display:block;margin-top:2px;text-align:right;font-size:.68rem;color:#667781}
@@ -60,7 +60,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #25d366;outline-offset:2p
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes cbd{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
-.cb-opts{display:flex;flex-direction:column;gap:5px;padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px));background:#f0f2f5;border-top:1px solid #0000001a}
+.cb-opts{display:flex;flex-direction:column;gap:5px;margin-top:4px}
 .cb-opts[hidden]{display:none}
 .opt{min-height:40px;padding:7px 12px;border:1px solid #00806966;border-radius:9px;background:#fff;color:#008069;font:600 .86rem 'Sora',system-ui,sans-serif;text-align:center;cursor:pointer}
 .opt:active{background:#e7f5f1}
@@ -100,8 +100,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #25d366;outline-offset:2p
     <div class="cb-av">DG<img src="https://static.wixstatic.com/media/32c95b_6e097eebd8fc40a393329631b8189846~mv2.webp" alt="" onerror="this.remove()"></div>
     <div class="cb-t"><b>Diego Gaona</b><span>Respuestas automáticas</span></div>
   </header>
-  <div class="cb-list" id="cb-list" role="log" aria-live="polite"></div>
-  <div class="cb-opts" id="cb-opts" role="group" aria-label="Opciones" hidden></div>
+  <div class="cb-list" id="cb-list" role="log" aria-live="polite">
+    <div class="cb-opts" id="cb-opts" role="group" aria-label="Opciones" hidden></div>
+  </div>
 </main>
 
 <script>
@@ -136,7 +137,7 @@ var Q={
   a:["🔑 Cuando Diego confirma tu pago, **te da acceso con el correo Gmail** que enviaste. Con esa misma cuenta de Google **abres los videos y descargas los planos**.\n\n⏱️ Si ya pasó un rato y no lo ves, usa el botón **\"Tuve un problema con mi pago\"** y te ayudan por WhatsApp."]},
  aprender:{l:"¿Qué voy a aprender?",
   img:IMG_APRENDER,
-  a:["Avanzas **paso a paso**:\n\n1️⃣ **Empiezas desde cero**\nInterfaz, movimientos básicos y lectura de planos.\n\n2️⃣ **Dibujas tu croquis**\nCon cotas y relaciones.\n\n3️⃣ **Le das forma en 3D**\nExtruir, cortar, revolución, barrido, nervios, chaflanes y vaciados.\n\n4️⃣ **Afinas y compruebas tu pieza**\nMatrices, agujeros con asistente, variables globales y material."]},
+  a:["Avanzas **paso a paso**:\n\n1️⃣ **Empiezas desde cero**\nInterfaz, movimientos básicos y lectura de planos.\n\n2️⃣ **Dibujas tu croquis**\nCon cotas y relaciones.\n\n3️⃣ **Le das forma en 3D**\nExtruir, cortar, revolución, barrido, nervios, chaflanes, vaciados **y mucho más**.\n\n4️⃣ **Afinas y compruebas tu pieza**\nMatrices, agujeros con asistente, variables globales y material."]},
  quien:{l:"¿Quién es Diego?",
   a:["🎓 Diego Gaona es profesor y creador del curso:\n\n• **18 años** como profesor\n• **12 años** con SolidWorks\n• Más de **19,000 estudiantes**\n• Más de **83 mil suscriptores** en YouTube"]},
  req:{l:"¿Qué necesito para tomarlo?",
@@ -192,8 +193,8 @@ function down(){list.scrollTo({top:list.scrollHeight,behavior:reduce?"auto":"smo
 function rich(p,t){t.split(/\*\*(.+?)\*\*/).forEach(function(x,i){if(!x)return;if(i%2){var e=document.createElement("strong");e.textContent=x;p.appendChild(e)}else p.appendChild(document.createTextNode(x))})}
 function bubble(k,t,img){var b=el("div","b "+k);
   if(img){var im=el("img");im.src=img;im.alt="";im.loading="lazy";im.onload=down;im.onerror=function(){im.remove()};b.appendChild(im)}
-  rich(b,t);b.appendChild(el("time","",hm()+(k==="me"?" ✓✓":"")));list.appendChild(b);down()}
-function typing(){var b=el("div","b bot typing");b.setAttribute("aria-label","Escribiendo");b.innerHTML="<i></i><i></i><i></i>";list.appendChild(b);down();return b}
+  rich(b,t);b.appendChild(el("time","",hm()+(k==="me"?" ✓✓":"")));list.insertBefore(b,tray);down()}
+function typing(){var b=el("div","b bot typing");b.setAttribute("aria-label","Escribiendo");b.innerHTML="<i></i><i></i><i></i>";list.insertBefore(b,tray);down();return b}
 function copyTxt(t,b){
   function ok(){var o=b.textContent;b.textContent="¡Copiado!";setTimeout(function(){b.textContent=o},1500)}
   function fb(){var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}
@@ -222,7 +223,7 @@ function card(){
     say(["Listo, te abrí WhatsApp. Aquí sigo por si quieres saber algo más."],opts)};
   c.appendChild(go);c.appendChild(el("div","pc-n","Envía tu comprobante y tu correo Gmail."));
   c.appendChild(el("time","",hm()));
-  list.appendChild(c);down()}
+  list.insertBefore(c,tray);down()}
 var DELAY=1500,DELAY_SHORT=1000;
 function wait(t){return reduce?0:(t.length<60?DELAY_SHORT:DELAY)}
 function say(texts,done,img){var i=0;(function n(){if(i>=texts.length){done&&done();return}var first=i===0,t=texts[i++],ty=typing();setTimeout(function(){ty.remove();bubble("bot",t,first?img:null);n()},wait(t))})()}
