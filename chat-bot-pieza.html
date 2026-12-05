@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#008069">
+<title>Chat — Curso de SolidWorks | Diego Gaona</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23008069'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-size='52' font-family='sans-serif' font-weight='bold' fill='white'%3EDG%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Resuelve tus dudas sobre el curso de SolidWorks de Diego Gaona.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '373277814132384');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=373277814132384&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RN68VLQLTW"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-RN68VLQLTW');
+</script>
+<!-- End Google tag -->
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#d9dbd5;font-family:'Sora',system-ui,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button,a{font-family:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #25d366;outline-offset:2px}
+.cb{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:520px;margin:0 auto;background:#efeae2;overflow:hidden}
+.cb-head{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:#008069;color:#fff}
+.cb-x{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;font-size:1.5rem;line-height:1;text-decoration:none}
+.cb-av{position:relative;flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:#008069;display:grid;place-items:center;font-weight:700;font-size:.95rem;overflow:hidden}
+.cb-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cb-t b{display:block;font-size:1rem;line-height:1.2}
+.cb-t span{display:block;font-size:.76rem;opacity:.85}
+.cb-list{flex:1;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding:14px 12px}
+.b{position:relative;max-width:90%;padding:10px 13px 6px;border-radius:10px;font-size:.95rem;line-height:1.55;animation:pop .22s ease-out;box-shadow:0 1px 1px #0000002b;white-space:pre-line;color:#111b21}
+.b strong{font-weight:700}
+.b time{display:block;margin-top:2px;text-align:right;font-size:.68rem;color:#667781}
+.b img{display:block;width:100%;height:auto;border-radius:8px;margin-bottom:6px}
+.bot{align-self:flex-start;background:#fff;border-top-left-radius:2px}
+.me{align-self:flex-end;background:#d9fdd3;border-top-right-radius:2px}
+.me time{color:#4a7c59}
+.typing{display:flex;gap:4px;padding:12px 14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#8696a0;animation:cbd 1s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes cbd{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.cb-opts{display:flex;flex-direction:column;gap:5px;padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px));background:#f0f2f5;border-top:1px solid #0000001a}
+.cb-opts[hidden]{display:none}
+.opt{min-height:40px;padding:7px 12px;border:1px solid #00806966;border-radius:9px;background:#fff;color:#008069;font:600 .86rem 'Sora',system-ui,sans-serif;text-align:center;cursor:pointer}
+.opt:active{background:#e7f5f1}
+.opt.buy{background:#008069;color:#fff;border-color:#008069}
+.opt.buy:active{background:#006b57}
+.b.card{max-width:96%;width:96%;padding:14px 14px 10px;border:2px solid #1f4e8c;white-space:normal}
+.pc-t{text-align:center;font-weight:700;font-size:1.05rem;color:#0f1d3a;margin-bottom:8px}
+.pc-ck{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;font-size:.78rem;color:#334155;padding-bottom:10px;border-bottom:1px solid #e2e8f0}
+.pc-ck span::before{content:"✓ ";color:#1f4e8c;font-weight:700}
+.pc-tot{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;padding:10px 0;border-bottom:1px solid #e2e8f0;font-size:.85rem;color:#334155}
+.pc-tot small{display:block;font-size:.72rem;color:#64748b}
+.pc-tot .pr{font-size:1.45rem;color:#0f1d3a}
+.pc-h{font-weight:600;font-size:.8rem;color:#334155;margin:10px 0 6px}
+.pc-box{border:1px solid #cbd5e1;border-radius:10px;overflow:hidden}
+.pc-r{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-top:1px solid #cbd5e1}
+.pc-2{display:grid;grid-template-columns:1fr 1fr}
+.pc-2>div{padding:8px 10px}
+.pc-2>div+div{border-left:1px solid #cbd5e1}
+.pc-l{display:block;font-size:.68rem;color:#64748b}
+.pc-v{display:block;font-weight:700;font-size:.86rem;color:#0f1d3a;word-break:break-word}
+.pc-cp{flex:none;min-height:38px;padding:0 12px;border:2px solid #1f4e8c;border-radius:8px;background:#fff;color:#1f4e8c;font:600 .8rem 'Sora',system-ui,sans-serif;cursor:pointer}
+.pc-go{display:block;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:10px;background:#2563eb;color:#fff;font:700 .92rem 'Sora',system-ui,sans-serif;cursor:pointer}
+.pc-n{margin-top:6px;text-align:center;font-size:.74rem;color:#64748b}
+@media (min-width:701px){
+  body{padding:20px 0}
+  .cb{height:calc(100vh - 40px);border-radius:14px;box-shadow:0 12px 40px #0000004d}
+  .cb-head{padding-top:10px}
+}
+@media (prefers-reduced-motion:reduce){.typing i,.b{animation:none}}
+</style>
+</head>
+<body>
+
+<main class="cb">
+  <header class="cb-head">
+    <a class="cb-x" id="back" href="curso-solidworks.html" aria-label="Volver al curso">←</a>
+    <div class="cb-av">DG<img src="https://static.wixstatic.com/media/32c95b_6e097eebd8fc40a393329631b8189846~mv2.webp" alt="" onerror="this.remove()"></div>
+    <div class="cb-t"><b>Diego Gaona</b><span>Respuestas automáticas</span></div>
+  </header>
+  <div class="cb-list" id="cb-list" role="log" aria-live="polite"></div>
+  <div class="cb-opts" id="cb-opts" role="group" aria-label="Opciones" hidden></div>
+</main>
+
+<script>
+// Ajusta aquí el nombre de tu página principal (la del curso).
+var PAGINA_CURSO = "curso-solidworks.html";
+// Opcional: pega aquí la URL de una imagen o GIF de una pieza construyéndose.
+// Se mostrará en la respuesta de "¿Qué voy a aprender?". Déjalo vacío para no mostrar nada.
+var IMG_APRENDER = "";
+// Datos de la ficha de pago (edítalos aquí si cambian).
+var PAGO = {banco:"BBVA",concepto:"Curso",beneficiario:"Diego Armando Gaona Ramírez",clabe:"012210028972966223",total:"$116 MXN"};
+document.getElementById("back").href = PAGINA_CURSO;
+
+(function(){
+var list=document.getElementById("cb-list"),tray=document.getElementById("cb-opts");
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var wa=function(t){return "https://wa.me/5214621579719?text="+encodeURIComponent(t)};
+
+/* l = texto del botón · a = respuestas del bot */
+var Q={
+ paraquien:{l:"¿Para quién es este curso?",
+  a:["🎯 Es para ti si quieres aprender a **crear tus propias piezas en SolidWorks** a partir de **planos reales**."]},
+ cero:{l:"Estoy empezando desde cero, ¿me sirve?",
+  a:["✅ ¡Sí! **No necesitas experiencia**: el curso empieza con la interfaz y los movimientos básicos, y avanzas **paso a paso**."]},
+ incluye:{l:"¿Qué incluye el curso?",
+  a:["Esto es lo que incluye:\n\n🎬 **90 videos** paso a paso\n📐 Más de **35 ejercicios con plano** descargable\n🛠️ **17 prácticas**\n\n📈 Los ejercicios van **subiendo de dificultad** y en cada clase aprendes **algo nuevo**."]},
+ precio:{l:"¿Cuánto cuesta?",
+  a:["💰 **$116 MXN**, IVA incluido.\nPagas **una sola vez**, sin mensualidades, y el curso es **tuyo para siempre**."]},
+ pago:{l:"¿Cómo pago y recibo mi acceso?",
+  a:["Así pagas:\n\n1️⃣ Haces tu **transferencia bancaria**. Los datos están en la ficha de pago, con botón para copiarlos.\n\n2️⃣ Envías tu **comprobante** por WhatsApp junto con un **correo Gmail**.\n\n3️⃣ Recibes tu acceso."]},
+ acceso:{l:"¿Cómo recibo mi acceso?",
+  /* CONFIRMA que este texto coincida con cómo entregas el acceso realmente */
+  a:["🔑 Cuando Diego confirma tu pago, **te da acceso con el correo Gmail** que enviaste. Con esa misma cuenta de Google **abres los videos y descargas los planos**.\n\n⏱️ Si ya pasó un rato y no lo ves, usa el botón **\"Tuve un problema con mi pago\"** y te ayudan por WhatsApp."]},
+ aprender:{l:"¿Qué voy a aprender?",
+  img:IMG_APRENDER,
+  a:["Avanzas **paso a paso**:\n\n1️⃣ **Empiezas desde cero**\nInterfaz, movimientos básicos y lectura de planos.\n\n2️⃣ **Dibujas tu croquis**\nCon cotas y relaciones.\n\n3️⃣ **Le das forma en 3D**\nExtruir, cortar, revolución, barrido, nervios, chaflanes y vaciados.\n\n4️⃣ **Afinas y compruebas tu pieza**\nMatrices, agujeros con asistente, variables globales y material."]},
+ quien:{l:"¿Quién es Diego?",
+  a:["🎓 Diego Gaona es profesor y creador del curso:\n\n• **18 años** como profesor\n• **12 años** con SolidWorks\n• Más de **19,000 estudiantes**\n• Más de **83 mil suscriptores** en YouTube"]},
+ req:{l:"¿Qué necesito para tomarlo?",
+  a:["💻 Una **computadora con SolidWorks instalado**, para practicar cada ejercicio mientras ves los videos.\n\n📱 Puedes abrirlo en el celular, pero está pensado para **computadora**, que es donde trabajas con SolidWorks."]},
+ version:{l:"¿Qué versión de SolidWorks necesito?",
+  /* CONFIRMA qué versiones funcionan con tus videos */
+  a:["🧩 El curso usa **comandos básicos de modelado de piezas**, que son muy parecidos entre versiones de SolidWorks, así que puedes seguirlo con la que ya tengas.\n\n❓ Si no estás seguro de la tuya, pregúntale a Diego por WhatsApp antes de pagar."]},
+ cswa:{l:"¿Sirve para la certificación CSWA?",
+  a:["🏅 La **CSWA** (Certified SolidWorks Associate) es la **certificación oficial de nivel básico** de SolidWorks.\n\nEste curso es el **inicio de tu preparación**: aquí dominas el **diseño de piezas**, la base sobre la que después te preparas para el examen."]}
+};
+var SPECIAL={
+ buy:{label:"Quiero comprar"},
+ help:{label:"Tuve un problema con mi pago",url:wa("Hola, tuve un problema con mi pago o acceso al curso de SolidWorks.")},
+ wapago:{label:"Ya pagué: enviar comprobante",url:wa("Hola, ya pagué el curso de SolidWorks. Te envío mi comprobante y mi correo Gmail: ")}
+};
+
+/* Las preguntas ocupan 3 lugares fijos. Al responder una, su lugar lo toma la siguiente
+   de la cola y las demás se quedan donde están. */
+var QUEUE=["paraquien","incluye","precio","aprender","quien","req","cswa","help"];
+var slots=QUEUE.slice(0,3),nextIdx=3,asked={};
+/* Orden en que el bot explica el curso */
+var PATH=["paraquien","cero","aprender","incluye","quien","precio","pago","acceso"];
+var HOOK={
+ paraquien:"👨‍🏫 Te cuento **para quién es** el curso.",
+ cero:"👨‍🏫 ¿Nunca has usado SolidWorks? Te cuento **si te sirve**.",
+ aprender:"👨‍🏫 Ahora te cuento **qué vas a aprender**, paso a paso.",
+ incluye:"👨‍🏫 Sigue **lo que incluye** el curso.",
+ quien:"👨‍🏫 Y te cuento **quién está detrás** del curso.",
+ precio:"👨‍🏫 Veamos **cuánto cuesta**.",
+ pago:"👨‍🏫 Veamos **cómo pagar**.",
+ acceso:"👨‍🏫 Y por último: **cómo recibes tu acceso**."
+};
+function pathNext(){return PATH.filter(function(x){return !asked[x]})[0]}
+function hook(){var n=pathNext();return n?HOOK[n]:"🚀 Ya conoces el curso completo. **¿Te animas a empezar?**"}
+/* Después de responder una pregunta, su lugar lo toma esta */
+var FOLLOW={paraquien:"cero",precio:"pago",pago:"acceso",req:"version"};
+function consume(id){
+  asked[id]=1;var i=slots.indexOf(id);
+  if(i<0)return;
+  var f=FOLLOW[id];if(f&&!asked[f]){slots[i]=f;return}
+  if(nextIdx<QUEUE.length)slots[i]=QUEUE[nextIdx++];else slots.splice(i,1)}
+/* "Quiero comprar" aparece siempre, desde el inicio */
+function current(){
+  var ids=slots.slice();
+  if(!asked.buy)ids.push("buy");
+  if(!slots.length&&!asked.wapago)ids.push("wapago");
+  return ids}
+
+function track(f,g){try{fbq("trackCustom",f)}catch(e){}try{gtag("event",g)}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function hm(){return new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"})}
+function down(){list.scrollTo({top:list.scrollHeight,behavior:reduce?"auto":"smooth"})}
+function rich(p,t){t.split(/\*\*(.+?)\*\*/).forEach(function(x,i){if(!x)return;if(i%2){var e=document.createElement("strong");e.textContent=x;p.appendChild(e)}else p.appendChild(document.createTextNode(x))})}
+function bubble(k,t,img){var b=el("div","b "+k);
+  if(img){var im=el("img");im.src=img;im.alt="";im.loading="lazy";im.onload=down;im.onerror=function(){im.remove()};b.appendChild(im)}
+  rich(b,t);b.appendChild(el("time","",hm()+(k==="me"?" ✓✓":"")));list.appendChild(b);down()}
+function typing(){var b=el("div","b bot typing");b.setAttribute("aria-label","Escribiendo");b.innerHTML="<i></i><i></i><i></i>";list.appendChild(b);down();return b}
+function copyTxt(t,b){
+  function ok(){var o=b.textContent;b.textContent="¡Copiado!";setTimeout(function(){b.textContent=o},1500)}
+  function fb(){var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb()}
+function prow(label,val){
+  var r=el("div","pc-r"),d=el("div"),b=el("button","pc-cp","Copiar");
+  d.appendChild(el("span","pc-l",label));d.appendChild(el("span","pc-v",val));
+  b.type="button";b.setAttribute("aria-label","Copiar "+label);b.onclick=function(){copyTxt(val,b)};
+  r.appendChild(d);r.appendChild(b);return r}
+function card(){
+  var c=el("div","b bot card");
+  c.appendChild(el("div","pc-t","Tu compra"));
+  var ck=el("div","pc-ck");
+  ["90 videos paso a paso","+35 ejercicios con plano","17 prácticas","Acceso de por vida"].forEach(function(t){ck.appendChild(el("span","",t))});
+  c.appendChild(ck);
+  var tot=el("div","pc-tot"),tl=el("div");
+  tl.appendChild(document.createTextNode("Total a pagar"));tl.appendChild(el("small","","IVA incluido · pago único"));
+  tot.appendChild(tl);tot.appendChild(el("b","pr",PAGO.total));c.appendChild(tot);
+  c.appendChild(el("div","pc-h","Paga por transferencia bancaria"));
+  var box=el("div","pc-box"),two=el("div","pc-2");
+  [["Banco",PAGO.banco],["Concepto",PAGO.concepto]].forEach(function(x){var d=el("div");d.appendChild(el("span","pc-l",x[0]));d.appendChild(el("span","pc-v",x[1]));two.appendChild(d)});
+  box.appendChild(two);box.appendChild(prow("Beneficiario",PAGO.beneficiario));box.appendChild(prow("CLABE",PAGO.clabe));
+  c.appendChild(box);
+  var go=el("button","pc-go","Ya pagué: enviar comprobante");go.type="button";
+  go.onclick=function(){window.open(SPECIAL.wapago.url,"_blank","noopener");track("Contact","generate_lead");asked.wapago=1;
+    say(["Listo, te abrí WhatsApp. Aquí sigo por si quieres saber algo más."],opts)};
+  c.appendChild(go);c.appendChild(el("div","pc-n","Envía tu comprobante y tu correo Gmail."));
+  c.appendChild(el("time","",hm()));
+  list.appendChild(c);down()}
+var DELAY=1500,DELAY_SHORT=1000;
+function wait(t){return reduce?0:(t.length<60?DELAY_SHORT:DELAY)}
+function say(texts,done,img){var i=0;(function n(){if(i>=texts.length){done&&done();return}var first=i===0,t=texts[i++],ty=typing();setTimeout(function(){ty.remove();bubble("bot",t,first?img:null);n()},wait(t))})()}
+function opt(id){var q=Q[id]||SPECIAL[id];return{id:id,label:q.l||q.label,url:q.url}}
+function opts(){
+  tray.replaceChildren();
+  current().forEach(function(id){
+    var o=opt(id),b=el("button","opt"+(id==="buy"?" buy":""),o.label);
+    b.type="button";b.onclick=function(){pick(o)};tray.appendChild(b)});
+  tray.hidden=!tray.children.length;down()}
+function pick(o){
+  tray.replaceChildren();tray.hidden=true;bubble("me",o.label);
+  if(o.id==="buy"){track("ChatBuy","chat_buy");asked.buy=1;
+    say(["¡Perfecto! 🎉 Aquí está tu ficha de pago:"],function(){card();setTimeout(function(){say(["Haz tu transferencia, toca **Ya pagué** y envía tu comprobante con tu correo Gmail por WhatsApp para recibir tu acceso."],opts)},reduce?0:700)});return}
+  if(o.url){
+    window.open(o.url,"_blank","noopener");track("Contact","generate_lead");consume(o.id);
+    say([o.id==="help"?"Listo, te abrí WhatsApp para que le escribas a Diego. Aquí sigo por si quieres saber algo más.":"Listo, te abrí WhatsApp. Aquí sigo por si quieres saber algo más."],opts);return}
+  consume(o.id);
+  say(Q[o.id].a.concat([hook()]),opts,Q[o.id].img)
+}
+say(["¡Hola! 👋 Este curso te enseña a **modelar piezas en 3D con SolidWorks** a partir de planos, **desde cero**.\n\n💰 **$116 MXN**\n✅ **Pago único**, sin mensualidades","¿Qué quieres saber?"],opts);
+})();
+</script>
+</body>
+</html>
