@@ -121,9 +121,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #25d366;outline-offset:2p
 .inc-m b{display:block;font-size:1.25rem;color:#1d4ed8;line-height:1.2}
 .inc-m span{display:block;font-size:.72rem;color:#475569;line-height:1.3;margin-top:2px}
 .inc-n{margin-top:8px;padding:8px 10px;background:#fff4e5;border-radius:10px;font-size:.82rem;color:#7c4a03;line-height:1.45}
-.b.pz{max-width:92%;width:92%;white-space:normal;text-align:center}
+.b.pz{max-width:92%;width:92%;white-space:normal;text-align:center;border:2px solid #1f4e8c;padding:14px 14px 8px}
 .pz-l{font-size:.78rem;color:#64748b}
-.pz-p{font-size:2.2rem;font-weight:700;color:#0f1d3a;line-height:1.15;margin:2px 0}
+.pz-p{font-size:2.6rem;font-weight:700;color:#0f1d3a;line-height:1.15;margin:2px 0}
 .pz-p small{font-size:1rem;font-weight:600;color:#475569}
 .pz-i{font-size:.76rem;color:#64748b;margin-bottom:10px}
 .pz-c{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding-top:10px;border-top:1px solid #e2e8f0}
@@ -178,8 +178,6 @@ var Q={
   a:["✅ ¡Sí! **No necesitas experiencia**: el curso empieza con la interfaz y los movimientos básicos, y avanzas **paso a paso**."]},
  incluye:{l:"¿Qué incluye el curso?",
   a:[incluye]},
- precio:{l:"¿Cuánto cuesta?",
-  a:[precioCard]},
  pago:{l:"¿Cómo pago y recibo mi acceso?",
   a:["Así pagas:\n\n1️⃣ Haces tu **transferencia bancaria**. Los datos están en la ficha de pago, con botón para copiarlos.\n\n2️⃣ Envías tu **comprobante** por WhatsApp junto con un **correo Gmail**.\n\n3️⃣ Recibes tu acceso."]},
  acceso:{l:"¿Cómo recibo mi acceso?",
@@ -208,10 +206,10 @@ var SPECIAL={
 
 /* Las preguntas ocupan 3 lugares fijos. Al responder una, su lugar lo toma la siguiente
    de la cola y las demás se quedan donde están. */
-var QUEUE=["paraquien","incluye","precio","video","aprender","quien","req","cswa","resenas","help"];
+var QUEUE=["paraquien","incluye","video","aprender","quien","pago","req","cswa","resenas","help"];
 var slots=QUEUE.slice(0,3),nextIdx=3,asked={};
 /* Orden en que el bot explica el curso */
-var PATH=["paraquien","cero","aprender","incluye","video","quien","precio","pago","acceso"];
+var PATH=["paraquien","cero","aprender","incluye","video","quien","pago","acceso"];
 var HOOK={
  paraquien:"👨‍🏫 Te cuento **para quién es** el curso.",
  cero:"👨‍🏫 ¿Nunca has usado SolidWorks? Te cuento **si te sirve**.",
@@ -219,14 +217,13 @@ var HOOK={
  incluye:"👨‍🏫 Sigue **lo que incluye** el curso.",
  video:"👨‍🏫 Mira **cómo se ve el curso por dentro**.",
  quien:"👨‍🏫 Y te cuento **quién está detrás** del curso.",
- precio:"👨‍🏫 Veamos **cuánto cuesta**.",
  pago:"👨‍🏫 Veamos **cómo pagar**.",
  acceso:"👨‍🏫 Y por último: **cómo recibes tu acceso**."
 };
 function pathNext(){return PATH.filter(function(x){return !asked[x]})[0]}
 function hook(){var n=pathNext();return n?HOOK[n]:"🚀 Ya conoces el curso completo. **¿Te animas a empezar?**"}
 /* Después de responder una pregunta, su lugar lo toma esta */
-var FOLLOW={paraquien:"cero",precio:"pago",pago:"acceso",req:"version"};
+var FOLLOW={paraquien:"cero",pago:"acceso",req:"version"};
 function consume(id){
   asked[id]=1;var i=slots.indexOf(id);
   if(i<0)return;
@@ -376,7 +373,7 @@ function pick(o){
   consume(o.id);
   say(Q[o.id].a.concat([hook()]),opts,Q[o.id].img)
 }
-say(["¡Hola! 👋 Este curso te enseña a **modelar piezas en 3D con SolidWorks** a partir de planos, **desde cero**.\n\n💰 **$116 MXN**\n✅ **Pago único**, sin mensualidades","¿Qué quieres saber?"],opts);
+say(["¡Hola! 👋 Este curso te enseña a **modelar piezas en 3D con SolidWorks** a partir de planos, **desde cero**.",precioCard,"¿Qué quieres saber?"],opts);
 })();
 </script>
 </body>
