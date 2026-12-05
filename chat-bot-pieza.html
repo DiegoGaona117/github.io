@@ -129,6 +129,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #25d366;outline-offset:2p
 .pz-c{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding-top:10px;border-top:1px solid #e2e8f0}
 .pz-c span{background:#eff4ff;color:#1d4ed8;border-radius:999px;padding:5px 11px;font-size:.78rem;font-weight:600}
 .pz-c span::before{content:"✓ "}
+.b.pq{max-width:90%;white-space:normal;border-left:4px solid #1d4ed8}
+.pq-t{font-weight:600;line-height:1.45;margin-bottom:6px}
+.pq-t em{font-style:normal;font-weight:700;color:#1d4ed8}
+.pq-r{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:.92rem}
+.pq-i{flex:none;font-size:1.1rem}
 .b.rv{max-width:92%;width:92%;white-space:normal}
 .rv-s{color:#d97706;letter-spacing:2px;font-size:1rem;line-height:1;margin-bottom:8px}
 .rv-q{font-size:.92rem;line-height:1.5;margin-bottom:10px}
@@ -159,8 +164,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #25d366;outline-offset:2p
 // Ajusta aquí el nombre de tu página principal (la del curso).
 var PAGINA_CURSO = "curso-solidworks.html";
 // Imágenes de la respuesta "¿Qué voy a aprender?"
-var IMG_SIMPLES   = "https://static.wixstatic.com/media/32c95b_20c761585ae744b78e43efbe1069c86e~mv2.webp";
-var IMG_COMPLEJAS = "https://static.wixstatic.com/media/32c95b_e50c2e0d60e44144adf55d0e34568b5a~mv2.webp";
+var IMG_SIMPLES   = "https://static.wixstatic.com/media/32c95b_9d3ceaf278104780a5de183dc8357b68~mv2.webp";
+var IMG_COMPLEJAS = "https://static.wixstatic.com/media/32c95b_e09f10b35eee4b85b78e75a9f4dadfcf~mv2.webp";
 // Datos de la ficha de pago (edítalos aquí si cambian).
 var PAGO = {banco:"BBVA",concepto:"Curso",beneficiario:"Diego Armando Gaona Ramírez",clabe:"012210028972966223",total:"$116 MXN"};
 document.getElementById("back").href = PAGINA_CURSO;
@@ -173,16 +178,15 @@ var wa=function(t){return "https://wa.me/5214621579719?text="+encodeURIComponent
 /* l = texto del botón · a = respuestas del bot */
 var Q={
  paraquien:{l:"¿Para quién es este curso?",
-  a:["🎯 Es para ti si quieres aprender a **crear tus propias piezas en SolidWorks** a partir de **planos reales**."]},
+  a:[paraQuien]},
  cero:{l:"Estoy empezando desde cero, ¿me sirve?",
   a:["✅ ¡Sí! **No necesitas experiencia**: el curso empieza con la interfaz y los movimientos básicos, y avanzas **paso a paso**."]},
  incluye:{l:"¿Qué incluye el curso?",
   a:[incluye]},
- pago:{l:"¿Cómo pago y recibo mi acceso?",
-  a:["Así pagas:\n\n1️⃣ Haces tu **transferencia bancaria**. Los datos están en la ficha de pago, con botón para copiarlos.\n\n2️⃣ Envías tu **comprobante** por WhatsApp junto con un **correo Gmail**.\n\n3️⃣ Recibes tu acceso."]},
+ pago:{l:"¿Cómo pago y recibo mi acceso?",a:[]},
  acceso:{l:"¿Cómo recibo mi acceso?",
   /* CONFIRMA que este texto coincida con cómo entregas el acceso realmente */
-  a:["🔑 Cuando Diego confirma tu pago, **te da acceso con el correo Gmail** que enviaste. Con esa misma cuenta de Google **abres los videos y descargas los planos**.\n\n⏱️ Si ya pasó un rato y no lo ves, usa el botón **\"Tuve un problema con mi pago\"** y te ayudan por WhatsApp."]},
+  a:["🔑 Cuando Diego confirma tu pago, recibes acceso con el **correo Gmail** que enviaste: con esa cuenta entras a la plataforma de tu curso."]},
  aprender:{l:"¿Qué voy a aprender?",
   a:[{t:"👀 Mira: **empiezas el curso con piezas así de simples**, como estas:",img:IMG_SIMPLES},pasos,{t:"🚀 Y terminas creando **piezas mucho más complejas**, con todo lo que has aprendido:",img:IMG_COMPLEJAS}]},
  quien:{l:"¿Quién es Diego?",
@@ -196,7 +200,7 @@ var Q={
  resenas:{l:"¿Qué dicen los alumnos?",
   a:["⭐ Esto dicen quienes ya tomaron el curso:",resena(0),resena(1),resena(2)]},
  cswa:{l:"¿Sirve para la certificación CSWA?",
-  a:["🏅 La **CSWA** (Certified SolidWorks Associate) es la **certificación oficial de nivel básico** de SolidWorks.\n\nEste curso es el **inicio de tu preparación**: aquí dominas el **diseño de piezas**, la base sobre la que después te preparas para el examen."]}
+  a:["🏅 La **CSWA** (Certified SolidWorks Associate) es la **certificación oficial de SolidWorks**.\n\nEste curso es el **inicio de tu preparación**: aquí dominas el **diseño de piezas**, la base sobre la que después te preparas para el examen."]}
 };
 var SPECIAL={
  buy:{label:"Quiero comprar"},
@@ -206,22 +210,8 @@ var SPECIAL={
 
 /* Las preguntas ocupan 3 lugares fijos. Al responder una, su lugar lo toma la siguiente
    de la cola y las demás se quedan donde están. */
-var QUEUE=["paraquien","incluye","video","aprender","quien","pago","req","cswa","resenas","help"];
+var QUEUE=["aprender","incluye","video","resenas","quien","req","paraquien","pago","cswa"];
 var slots=QUEUE.slice(0,3),nextIdx=3,asked={};
-/* Orden en que el bot explica el curso */
-var PATH=["paraquien","cero","aprender","incluye","video","quien","pago","acceso"];
-var HOOK={
- paraquien:"👨‍🏫 Te cuento **para quién es** el curso.",
- cero:"👨‍🏫 ¿Nunca has usado SolidWorks? Te cuento **si te sirve**.",
- aprender:"👨‍🏫 Ahora te cuento **qué vas a aprender**, paso a paso.",
- incluye:"👨‍🏫 Sigue **lo que incluye** el curso.",
- video:"👨‍🏫 Mira **cómo se ve el curso por dentro**.",
- quien:"👨‍🏫 Y te cuento **quién está detrás** del curso.",
- pago:"👨‍🏫 Veamos **cómo pagar**.",
- acceso:"👨‍🏫 Y por último: **cómo recibes tu acceso**."
-};
-function pathNext(){return PATH.filter(function(x){return !asked[x]})[0]}
-function hook(){var n=pathNext();return n?HOOK[n]:"🚀 Ya conoces el curso completo. **¿Te animas a empezar?**"}
 /* Después de responder una pregunta, su lugar lo toma esta */
 var FOLLOW={paraquien:"cero",pago:"acceso",req:"version"};
 function consume(id){
@@ -234,6 +224,7 @@ function current(){
   var ids=slots.slice();
   ids.push("buy");
   if(!slots.length&&!asked.wapago)ids.push("wapago");
+  if(cardEl||asked.acceso)ids.push("help");
   return ids}
 
 function track(f,g){try{fbq("trackCustom",f)}catch(e){}try{gtag("event",g)}catch(e){}}
@@ -276,6 +267,18 @@ function incluye(){
   c.appendChild(g);
   var n=el("div","inc-n");rich(n,"📈 Los ejercicios van **subiendo de dificultad** y en cada clase aprendes **algo nuevo**.");
   c.appendChild(n);c.appendChild(el("time","",hm()));
+  list.insertBefore(c,tray);down()}
+function paraQuien(){
+  var c=el("div","b bot pq"),t=el("div","pq-t");
+  t.appendChild(document.createTextNode("🎯 Es para ti si quieres "));
+  t.appendChild(el("em","","crear tus propias piezas en SolidWorks"));
+  t.appendChild(document.createTextNode(":"));
+  c.appendChild(t);
+  [["📐","Partiendo de planos reales"],["🧊","Viendo cómo queda en 3D"]].forEach(function(m){
+    var r=el("div","pq-r");
+    r.appendChild(el("span","pq-i",m[0]));r.appendChild(el("span","",m[1]));
+    c.appendChild(r)});
+  c.appendChild(el("time","",hm()));
   list.insertBefore(c,tray);down()}
 function precioCard(){
   var c=el("div","b bot pz"),pr=PAGO.total.split(" "),p=el("div","pz-p");
@@ -367,13 +370,16 @@ function pick(o){
   tray.replaceChildren();tray.hidden=true;bubble("me",o.label);
   if(o.id==="buy"){track("ChatBuy","chat_buy");asked.buy=1;
     say(["¡Perfecto! 🎉 Aquí está tu ficha de pago:"],function(){card();setTimeout(function(){say(["Haz tu transferencia, toca **Ya pagué** y envía tu comprobante con tu correo Gmail por WhatsApp para recibir tu acceso."],opts)},reduce?0:700)});return}
+  if(o.id==="pago"){consume("pago");
+    if(cardEl){say(["Tu ficha de pago está más arriba 👆 Haz tu transferencia, toca **Ya pagué** y envía tu comprobante con tu correo Gmail por WhatsApp para recibir tu acceso."],opts);return}
+    say(["Pagas por **transferencia bancaria**. Aquí está tu ficha de pago:"],function(){card();setTimeout(function(){say(["Haz tu transferencia, toca **Ya pagué** y envía tu comprobante con tu correo Gmail por WhatsApp para recibir tu acceso."],opts)},reduce?0:700)});return}
   if(o.url){
     window.open(o.url,"_blank","noopener");track("Contact","generate_lead");consume(o.id);
     say([o.id==="help"?"Listo, te abrí WhatsApp para que le escribas a Diego. Aquí sigo por si quieres saber algo más.":"Listo, te abrí WhatsApp. Aquí sigo por si quieres saber algo más."],opts);return}
   consume(o.id);
-  say(Q[o.id].a.concat([hook()]),opts,Q[o.id].img)
+  say(Q[o.id].a,opts,Q[o.id].img)
 }
-say(["¡Hola! 👋 Este curso te enseña a **modelar piezas en 3D con SolidWorks** a partir de planos, **desde cero**.",precioCard,"¿Qué quieres saber?"],opts);
+say(["¡Hola! 👋 Este curso te enseña a **modelar piezas en 3D con SolidWorks** a partir de planos, **desde cero**.",precioCard],opts);
 })();
 </script>
 </body>
