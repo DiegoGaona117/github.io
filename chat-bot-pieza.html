@@ -167,7 +167,7 @@ var PAGINA_CURSO = "curso-solidworks.html";
 var IMG_SIMPLES   = "https://static.wixstatic.com/media/32c95b_9d3ceaf278104780a5de183dc8357b68~mv2.webp";
 var IMG_COMPLEJAS = "https://static.wixstatic.com/media/32c95b_e09f10b35eee4b85b78e75a9f4dadfcf~mv2.webp";
 // Datos de la ficha de pago (edítalos aquí si cambian).
-var PAGO = {banco:"BBVA",concepto:"Curso",beneficiario:"Diego Armando Gaona Ramírez",clabe:"012210028972966223",total:"$116 MXN"};
+var PAGO = {banco:"BBVA",concepto:"Curso",beneficiario:"Diego Armando Gaona Ramírez",clabe:"012210028972966223",total:"$116 MXN",valor:116};
 document.getElementById("back").href = PAGINA_CURSO;
 
 (function(){
@@ -337,6 +337,9 @@ function prow(label,val){
   r.appendChild(d);r.appendChild(b);return r}
 function card(){
   var c=el("div","b bot card");cardEl=c;
+track("ChatBuy","chat_buy");
+try{fbq("track","InitiateCheckout",{value:PAGO.valor,currency:"MXN",content_name:"Curso SolidWorks"})}catch(e){}
+try{gtag("event","begin_checkout",{value:PAGO.valor,currency:"MXN"})}catch(e){}
   c.appendChild(el("div","pc-t","Tu compra"));
   var ck=el("div","pc-ck");
   ["90 videos paso a paso","+35 ejercicios con plano","17 prácticas","Acceso de por vida"].forEach(function(t){ck.appendChild(el("span","",t))});
@@ -368,7 +371,7 @@ function opts(){
 function pick(o){
   if(o.id==="buy"&&cardEl){goCard();return}
   tray.replaceChildren();tray.hidden=true;bubble("me",o.label);
-  if(o.id==="buy"){track("ChatBuy","chat_buy");asked.buy=1;
+  if(o.id==="buy"){asked.buy=1;
     say(["¡Perfecto! 🎉 Aquí está tu ficha de pago:"],function(){card();setTimeout(function(){say(["Haz tu transferencia, toca **Ya pagué** y envía tu comprobante con tu correo Gmail por WhatsApp para recibir tu acceso."],opts)},reduce?0:700)});return}
   if(o.id==="pago"){consume("pago");
     if(cardEl){say(["Tu ficha de pago está más arriba 👆 Haz tu transferencia, toca **Ya pagué** y envía tu comprobante con tu correo Gmail por WhatsApp para recibir tu acceso."],opts);return}
