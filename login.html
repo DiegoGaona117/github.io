@@ -218,6 +218,8 @@
         <span id="btnText">Entrar</span>
       </button>
 
+      <div id="googleBtn" style="display:flex; justify-content:center; margin-top:14px;"></div>
+
       <hr class="divider" />
       <p class="help">¿No tienes acceso? <a href="https://wa.me/524621579719?text=Hola%2C%20no%20puedo%20acceder%20al%20curso" target="_blank" rel="noopener" style="color:#185fa5; text-decoration: underline;">Contacta al administrador del curso</a>.</p>
     </div>
@@ -263,14 +265,14 @@
     //  CONFIGURACIÓN GENERAL
     // ================================================================
     const WEBHOOK_URL   = 'https://script.google.com/macros/s/AKfycbxEbbDW-MwWJQSorzOfWovtWb4YPGWaLp2XTMFgNPCuMI1qoTQZVgWh_W14qOJ8QoK3_g/exec';
-    const REDIRECT_URL  = 'https://app.cursodiegogaona.com/';
+    const REDIRECT_URL  = 'https://diegogaona117.github.io/curso-de-solidworks-modulo-pieza-diego-gaona/mis-cursos.html';
     const GEO_URL        = 'https://get.geojs.io/v1/ip/geo.json';
     const SESSION_KEY    = 'dg_sesion';
     const SESSION_DAYS   = 30;
 
     // Estados que SÍ dan acceso. Ajusta esta lista según los valores
     // que use tu hoja/base de datos (por ejemplo: "completo", "prueba").
-    const ESTADOS_PERMITIDOS = ['completo', 'prueba', 'parcial'];
+    const ESTADOS_PERMITIDOS = ['completo', 'prueba', 'parcial', 'removido'];
 
     // ================================================================
     //  REFERENCIAS AL HTML
@@ -358,7 +360,7 @@
           const data = await res.json();
           const estado = (data.estado || '').toString().trim().toLowerCase();
 
-                  if (data.ok) {
+          if (data.ok && ESTADOS_PERMITIDOS.includes(estado) && data.sesionValida) {
             redirigirSesionValida();
           } else {
             localStorage.removeItem(SESSION_KEY);
@@ -673,6 +675,53 @@
 
     btnReenviar.addEventListener('click', handleReenviar);
     btnCambiarCorreo.addEventListener('click', volverAlLogin);
+  </script>
+
+  <script src="https://accounts.google.com/gsi/client" async></script>
+  <script>
+    window.addEventListener('load', () => {
+      const caja = document.getElementById('googleBtn');
+
+      // Dentro de Facebook o Instagram, Google suele fallar
+      if (/FBAN|FBAV|Instagram/i.test(navigator.userAgent)) {
+        caja.textContent = 'Para entrar con Google, abre esta página en Chrome.';
+        return;
+      }
+      if (!window.google) return;
+
+      google.accounts.id.initialize({ client_id: '723335418763-8a72eqr3j5em6v6ldtbgebslbmmvurmc.apps.googleusercontent.com', callback: entrarConGoogle });
+      google.accounts.id.renderButton(caja, {
+        theme: 'outline', size: 'large', text: 'continue_with', width: 280
+      });
+    });
+
+    async function entrarConGoogle(respuesta) {
+      hideMessages();
+      setLoading(true);
+      try {
+        const geo = await obtenerUbicacion();
+        const params = new URLSearchParams({
+          action: 'loginGoogle', credential: respuesta.credential, ...geo
+        });
+        const data = await (await fetch(WEBHOOK_URL + '?' + params)).json();
+
+        if (!data.ok || !ESTADOS_PERMITIDOS.includes(data.estado)) {
+          showError(data.mensaje || 'Correo sin acceso activo.');
+          return;
+        }
+        localStorage.setItem(SESSION_KEY, JSON.stringify({
+          email: data.email, estado: data.estado, codigo: data.codigo,
+          expira: Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000
+        }));
+        successMsg.classList.add('show');
+        setTimeout(() => { window.location.href = REDIRECT_URL; }, 700);
+      } catch (err) {
+        console.error(err);
+        showError('No se pudo conectar. Intenta de nuevo.');
+      } finally {
+        setLoading(false);
+      }
+    }
   </script>
 
 </body>
