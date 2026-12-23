@@ -195,12 +195,18 @@
       var av = el('div', 'cm-av' + (chico ? ' cm-av-s' : ''), c.esAdmin ? '👨‍🏫' : ini);
       if (c.esAdmin) av.style.fontSize = chico ? '16px' : '20px';
       av.style.background = c.esAdmin ? 'var(--orange,#f97316)' : 'hsl(' + ((ini.charCodeAt(0) * 47) % 360) + ',55%,42%)';
+       if (c.esPremium && !c.esAdmin) av.style.boxShadow = '0 0 0 2px #facc15';
       return av;
     }
 
     function meta(c) {
       var m = el('div', 'cm-meta');
       if (c.esAdmin) m.appendChild(el('strong', 'cm-adm', 'Diego Gaona · '));
+       if (c.esPremium && !c.esAdmin) {
+  var star = el('strong', null, '⭐ Premium · ');
+  star.style.color = '#d97706';
+  m.appendChild(star);
+}
       m.appendChild(document.createTextNode((c.esMio && !c.esAdmin ? 'Tú · ' : '') + hace(c.fecha)));
       return m;
     }
