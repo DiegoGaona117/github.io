@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagar tu curso de SolidWorks</title>
+<!-- Pega aquí tu código base del píxel de Meta -->
+<style>
+:root{color-scheme:light;--bg:#eef2f5;--card:#fff;--ink:#14283a;--soft:#53687a;--line:#c5d2dd;--blue:#0b5cad;--on:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1c28;--card:#172a3b;--ink:#eaf1f7;--soft:#a9bccd;--line:#31495e;--blue:#6db3f5;--on:#0f1c28}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:100%;max-width:460px;margin:auto;padding:28px 16px;text-align:center}
+body{display:flex;min-height:100vh}
+.maestro{font-size:3.5rem;line-height:1.2}
+h1{font-size:1.5rem;line-height:1.2;margin:0 0 4px}
+.precio{font-size:2.6rem;font-weight:750;margin:8px 0 20px;border-bottom:2px solid var(--blue)}
+.precio small{font-size:1rem;color:var(--soft)}
+details,.op{display:block;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+summary,.op{padding:16px;font-weight:650;cursor:pointer;color:var(--ink);text-decoration:none}
+.in{padding:0 16px 16px}
+.fila{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:8px 0;overflow-wrap:anywhere}
+.fila span{display:block;color:var(--soft);font-size:.85rem}
+button,.btn{font:inherit;font-weight:600;border:0;border-radius:6px;padding:9px 14px;background:var(--blue);color:var(--on);cursor:pointer;text-decoration:none;display:inline-block}
+.nota{color:var(--soft);font-size:.9rem}
+.sub{display:block;font-weight:400;font-size:.85rem;color:var(--soft)}
+[hidden]{display:none!important}
+.fila button{font-size:.8rem;padding:4px 10px;flex:none}
+.btn.wa{background:#25d366;color:#08240f}
+#mp{background:#0070ad;border-color:#0070ad;color:#fff}
+#mp .sub{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<div class="maestro" aria-hidden="true">👨‍🏫</div>
+<h1 id="curso"></h1>
+<p class="precio"><span id="precio"></span> <small>MXN</small></p>
+<p>Con Diego Gaona. 30 días de garantía de reembolso.</p>
+<p><b>Usa el mismo correo de tu prueba gratis.</b></p>
+<p>Elige cómo quieres pagar:</p>
+
+<a class="op" id="stripe">Pagar con tarjeta<span class="sub">Te lleva a Stripe</span></a>
+
+<details name="pago"><summary>Transferencia bancaria<span class="sub">Ver datos y enviar comprobante</span></summary><div class="in"><p class="nota">Monto a pagar: <b class="monto"></b></p><div id="transfer"></div><p class="nota">Envía tu comprobante y activo tu acceso.</p><a class="btn wa">Enviar por WhatsApp</a></div></details>
+
+<details name="pago"><summary>Depósito en OXXO<span class="sub">Ver datos y enviar comprobante</span></summary><div class="in"><p class="nota">Monto a pagar: <b class="monto"></b></p><div id="oxxo"></div><p class="nota">OXXO puede cobrar una comisión en caja.</p><p class="nota">Envía tu comprobante y activo tu acceso.</p><a class="btn wa">Enviar por WhatsApp</a></div></details>
+
+<a class="op" id="mp">Pagar con Mercado Pago<span class="sub">Más fácil y rápido</span></a>
+
+</main>
+<script>
+// CAMBIA SOLO ESTOS DATOS
+const C = {
+  curso: "Curso de SolidWorks",
+  precio: 375,
+  stripe: "https://buy.stripe.com/7sY9ATaYKbnH4AlfOB4ZG42",
+  mercadopago: "https://mpago.la/1WUSv7z",
+  whatsapp: "524621579719",
+  transferencia: {"Banco":"BBVA","Titular":"Diego Armando Gaona Ramírez","CLABE":"012210028972966223","Concepto":"Curso"},
+  oxxo: {"Número de tarjeta para depósito":"4152313457005894","Banco":"BBVA"}
+};
+
+const $ = id => document.getElementById(id);
+$("curso").textContent = C.curso;
+$("precio").textContent = "$" + C.precio.toLocaleString("es-MX");
+document.querySelectorAll(".monto").forEach(m => m.textContent = $("precio").textContent + " MXN");
+$("stripe").href = C.stripe;
+$("mp").href = C.mercadopago;
+document.querySelectorAll(".wa").forEach(a => {
+  a.hidden = C.whatsapp.includes("X");
+  a.href = "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent("Hola, envío mi comprobante de " + C.curso + ". Mi correo es: ");
+});
+
+function copiar(texto, boton){
+  navigator.clipboard.writeText(texto)
+    .then(() => boton.textContent = "Copiado")
+    .catch(() => {
+      // Respaldo para navegadores dentro de Instagram o Facebook
+      const t = document.createElement("textarea");
+      t.value = texto; document.body.append(t); t.select();
+      const ok = document.execCommand("copy"); t.remove();
+      boton.textContent = ok ? "Copiado" : "Cópialo a mano";
+    });
+}
+for (const [id, datos] of [["transfer", C.transferencia], ["oxxo", C.oxxo]]) {
+  for (const [etiqueta, valor] of Object.entries(datos)) {
+    const fila = document.createElement("div");
+    fila.className = "fila";
+    fila.innerHTML = "<div><span></span><b></b></div><button type='button'>Copiar</button>";
+    fila.querySelector("span").textContent = etiqueta;
+    fila.querySelector("b").textContent = valor;
+    const boton = fila.querySelector("button");
+    if (etiqueta === "Concepto" || (id === "oxxo" && etiqueta === "Banco")) boton.remove();
+    else boton.onclick = () => copiar(valor, boton);
+    $(id).append(fila);
+  }
+}
+
+// Inicio de pago para Meta: una sola vez por visita
+let enviado = false;
+function inicioPago(){
+  if (!enviado && window.fbq) {
+    fbq("track", "InitiateCheckout", {value: C.precio, currency: "MXN"});
+    enviado = true;
+  }
+}
+$("stripe").addEventListener("click", inicioPago);
+$("mp").addEventListener("click", inicioPago);
+document.querySelectorAll("details").forEach(d =>
+  d.addEventListener("toggle", () => {
+    if (!d.open) return;
+    // Al abrir una opción se cierra la otra
+    document.querySelectorAll("details").forEach(o => { if (o !== d) o.open = false; });
+    inicioPago();
+  }));
+</script>
+</body>
+</html>
