@@ -103,6 +103,8 @@ window.addEventListener('pagehide', () => {
 // Reemplaza currentIdx/completed con lo que hay guardado en el
 // Sheet para este módulo — no se fusiona con nada local, porque
 // ya no existe una copia local: lo que diga el Sheet es lo real.
+let cargaOk = false; // true solo si el Sheet respondió bien
+
 async function cargarProgresoRemoto() {
     completed = new Set();
     currentIdx = 0;
@@ -120,6 +122,7 @@ async function cargarProgresoRemoto() {
 
         const res  = await fetch(url);
         const data = await res.json();
+        cargaOk = data.ok;
         if (!data.ok || !data.progreso) return;
 
         const remoto = JSON.parse(data.progreso);
@@ -144,6 +147,7 @@ async function iniciarProgreso() {
     if (urlIdx !== null) currentIdx = urlIdx;
 
     pushURL(currentIdx);
+    if (cargaOk) saveState(); // guarda la clase donde cayó el alumno
     renderSidebar();
     renderContent();
     updateProgress();
