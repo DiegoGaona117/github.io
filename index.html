@@ -820,7 +820,7 @@
         <button class="btn-sesion" id="btn-sesion" onclick="clicBotonSesion()">
             <span id="btn-sesion-texto">Cargando…</span>
         </button>
-        <button class="btn-acceso" onclick="descargarAcceso()">⬇️ <span class="btn-text-full">Descarga tu acceso directo</span></button>
+        
     </div>
 </header>
 
@@ -853,17 +853,16 @@
     <div class="hero-oferta" id="hero-oferta">
         <span class="oferta-badge">Acceso completo</span>
         <div class="oferta-precio">
-            <span class="oferta-monto">$1799 MXN</span>
+            <span class="oferta-monto"><s style="font-size:18px;opacity:0.6;">$999</s> $375 MXN</span>
             <span class="oferta-nota">pago único · acceso de por vida</span>
         </div>
         <ul class="oferta-lista">
             <li>232+ lecciones en video y PDF: modelado 3D, planos técnicos y ensambles, de cero a avanzado</li>
             <li>Simulador de examen CSWA: 3 exámenes, 36 preguntas en condición real</li>
             <li>Bonus: +200 planos PDF de práctica + 2 proyectos completos (brazo robótico y bote de basura)</li>
-            <li>Acompañamiento por WhatsApp incluido en tu pago único, desde que empiezas hasta que terminas el curso</li>
         </ul>
-        <a class="oferta-cta" href="https://wa.me/5214621579719?text=Hola%20Diego%2C%20quiero%20obtener%20el%20acceso%20completo%20a%20los%20cursos%20por%20%241799" target="_blank" rel="noopener">
-            💬 Quiero mi acceso →
+        <a class="oferta-cta" href="https://mpago.la/1WUSv7z" target="_blank" rel="noopener">
+            🛒 Quiero mi acceso
         </a>
     </div>
 </div>
@@ -875,7 +874,7 @@
             const raw = localStorage.getItem('dg_sesion');
             if (!raw || raw === 'Removido') return;
             const datos = JSON.parse(raw);
-            if (!datos || datos.estado === 'removido') return;
+            if (!datos || String(datos.estado || '').trim().toLowerCase() !== 'completo') return;
             if (datos.expira && Date.now() > Number(datos.expira)) return;
             document.write('<style>#hero-oferta{display:none}</style>');
         } catch (e) { /* si falla, se deja visible y el JS de abajo decide */ }
@@ -1095,6 +1094,26 @@
     </div>
 </a>
 
+    <!-- CARD BONUS 6 — Autodesk Inventor -->
+<a class="card card-bonus" href="https://diegogaona117.github.io/curso-de-solidworks-modulo-pieza-diego-gaona/inventor.html">
+    <div class="card-img-wrap">
+        <img class="card-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%231a1e2a'/%3E%3Ctext x='320' y='195' text-anchor='middle' font-family='sans-serif' font-size='46' font-weight='bold' fill='white'%3EAutodesk Inventor%3C/text%3E%3C/svg%3E" alt="Curso de Autodesk Inventor" loading="lazy">
+        <span class="card-badge badge-gold">Curso extra</span>
+    </div>
+    <div class="card-body">
+        <div class="card-num">BONUS</div>
+        <div class="card-title">Curso de Autodesk Inventor</div>
+        <div class="card-desc">Mi curso de Inventor, ordenado por clases, sin anuncios y con tu avance guardado.</div>
+        <div class="card-features">
+            <span class="feat">14 clases</span>
+            <span class="feat">Sin anuncios</span>
+        </div>
+    </div>
+    <div class="card-footer">
+        <button class="btn-card btn-gold">Comenzar curso →</button>
+    </div>
+</a>
+
 </div>
 
 <footer>
@@ -1114,7 +1133,7 @@
 
         try {
             const datos = JSON.parse(raw);
-            if (!datos || datos.estado === "removido") return null;
+            if (!datos) return null;
             if (datos.expira && Date.now() > Number(datos.expira)) return null;
             return datos;
         } catch (e) {
@@ -1123,21 +1142,17 @@
     }
 
     function actualizarBotonSesion() {
-        const sesion = leerSesion();
-        const btn = document.getElementById('btn-sesion');
-        const texto = document.getElementById('btn-sesion-texto');
-        const oferta = document.getElementById('hero-oferta');
+    const sesion = leerSesion();
+    const btn = document.getElementById('btn-sesion');
+    const texto = document.getElementById('btn-sesion-texto');
+    const oferta = document.getElementById('hero-oferta');
 
-        if (sesion) {
-            btn.classList.add('activa');
-            texto.textContent = '🔓 Cerrar sesión';
-            if (oferta) oferta.style.display = 'none';
-        } else {
-            btn.classList.remove('activa');
-            texto.textContent = '🔒 Iniciar sesión';
-            if (oferta) oferta.style.display = 'block';
-        }
-    }
+    btn.classList.toggle('activa', !!sesion);
+    texto.textContent = sesion ? '🔓 Cerrar sesión' : '🔒 Iniciar sesión';
+
+    const mostrarOferta = !sesion || String(sesion.estado || '').trim().toLowerCase() !== 'completo';
+    if (oferta) oferta.style.display = mostrarOferta ? 'block' : 'none';
+}
 
     function clicBotonSesion() {
         if (leerSesion()) {
@@ -1162,13 +1177,12 @@
     //  correo después). Si ya no coincide, cierra sesión aquí
     //  mismo aunque el localStorage local siga "vigente".
     // ─────────────────────────────────────────────────────────
-    async function revalidarSesionServidor() {
+   async function revalidarSesionServidor() {
     const sesion = leerSesion();
     if (!sesion || !sesion.email) return; // no hay sesión, nada que validar
 
     if (!sesion.codigo) {
-        // Sesión de antes del sistema de código de seguridad:
-        // ya no es válida por definición, se cierra.
+        // Sesión anterior al código de seguridad: se cierra
         cerrarSesion();
         return;
     }
@@ -1181,20 +1195,27 @@
 
         const res  = await fetch(url);
         const data = await res.json();
-        const estado = (data.estado || '').toString().trim().toLowerCase();
 
-        const sigueValida = data.ok && data.sesionValida && estado !== 'removido';
-        if (!sigueValida) cerrarSesion();
+        if (!data.ok || !data.sesionValida) {
+            cerrarSesion();
+            return;
+        }
+
+        // "removido" conserva la sesión; solo se actualiza el estado
+        const estado = (data.estado || '').toString().trim().toLowerCase();
+        const productos = (data.productos || '').toString();
+        localStorage.setItem(SESION_KEY, JSON.stringify({ ...sesion, estado, productos }));
+        actualizarBotonSesion();
     } catch (e) {
         console.error('No se pudo revalidar la sesión:', e);
     }
 }
-    document.addEventListener('DOMContentLoaded', () => {
-        actualizarBotonSesion();
-        revalidarSesionServidor();                          // al cargar la página
-        setInterval(revalidarSesionServidor, REVALIDAR_CADA_MS); // y cada 5 minutos mientras esté abierta
-    });
 
+    document.addEventListener('DOMContentLoaded', () => {
+    actualizarBotonSesion();
+    revalidarSesionServidor();                               // al cargar
+    setInterval(revalidarSesionServidor, REVALIDAR_CADA_MS); // cada 5 minutos
+});
     /* ═══════════════ DESCARGA ACCESO DIRECTO ═══════════════ */
 function descargarAcceso() {
     const html = `<!DOCTYPE html>
