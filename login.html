@@ -143,6 +143,10 @@
       gap: 8px;
       margin-top: 0.5rem;
     }
+
+    #otroCorreo { margin-top: 1rem; }
+#otroCorreo summary { cursor: pointer; text-align: center; font-size: 14px; text-decoration: underline; }
+#otroCorreo[open] summary { margin-bottom: 1rem; }
     .btn-login:hover:not(:disabled) { opacity: 0.85; }
     .btn-login:active:not(:disabled) { transform: scale(0.98); }
     .btn-login:disabled { opacity: 0.6; cursor: not-allowed; }
@@ -196,29 +200,31 @@
         <span class="logo-text">Diego Gaona · Cursos</span>
       </div>
       <h1>Iniciar sesión</h1>
-      <p class="subtitle">Ingresa tu correo para acceder al contenido</p>
+      <p class="subtitle">Usa el correo con el que compraste el curso</p>
 
-      <div class="msg error" id="errorMsg">
-        <i class="ti ti-alert-circle"></i>
-        <span id="errorText"></span>
-      </div>
-      <div class="msg success" id="successMsg">
-        <i class="ti ti-circle-check"></i>
-        <span>Acceso concedido. Redirigiendo...</span>
-      </div>
+<div class="msg error" id="errorMsg">
+  <i class="ti ti-alert-circle"></i>
+  <span id="errorText"></span>
+</div>
+<div class="msg success" id="successMsg">
+  <i class="ti ti-circle-check"></i>
+  <span>Acceso concedido. Redirigiendo...</span>
+</div>
 
-      <div class="field">
-        <label for="email">Correo electrónico</label>
-        <input type="text" id="email" placeholder="tucorreo@gmail.com"
-          autocomplete="new-password" autocorrect="off" autocapitalize="none" spellcheck="false" />
-      </div>
+<div id="googleBtn" style="display:flex; justify-content:center;"></div>
 
-      <button class="btn-login" id="btnLogin">
-        <div class="spinner" id="spinner"></div>
-        <span id="btnText">Entrar</span>
-      </button>
-
-      <div id="googleBtn" style="display:flex; justify-content:center; margin-top:14px;"></div>
+<details id="otroCorreo">
+  <summary>Entrar con otro correo</summary>
+  <div class="field">
+    <label for="email">Correo electrónico</label>
+    <input type="text" id="email" placeholder="tucorreo@ejemplo.com"
+      autocomplete="new-password" autocorrect="off" autocapitalize="none" spellcheck="false" />
+  </div>
+  <button class="btn-login" id="btnLogin">
+    <div class="spinner" id="spinner"></div>
+    <span id="btnText">Entrar</span>
+  </button>
+</details>
 
       <hr class="divider" />
       <p class="help">¿No tienes acceso? <a href="https://wa.me/524621579719?text=Hola%2C%20no%20puedo%20acceder%20al%20curso" target="_blank" rel="noopener" style="color:#185fa5; text-decoration: underline;">Contacta al administrador del curso</a>.</p>
@@ -680,20 +686,22 @@
   <script src="https://accounts.google.com/gsi/client" async></script>
   <script>
     window.addEventListener('load', () => {
-      const caja = document.getElementById('googleBtn');
+  const caja = document.getElementById('googleBtn');
+  const otroCorreo = document.getElementById('otroCorreo');
 
-      // Dentro de Facebook o Instagram, Google suele fallar
-      if (/FBAN|FBAV|Instagram/i.test(navigator.userAgent)) {
-        caja.textContent = 'Para entrar con Google, abre esta página en Chrome.';
-        return;
-      }
-      if (!window.google) return;
+  // Dentro de Facebook o Instagram, Google suele fallar
+  if (/FBAN|FBAV|Instagram/i.test(navigator.userAgent)) {
+    caja.textContent = 'Para entrar con Google, abre esta página en Chrome.';
+    otroCorreo.open = true;
+    return;
+  }
+  if (!window.google) { otroCorreo.open = true; return; }
 
-      google.accounts.id.initialize({ client_id: '723335418763-8a72eqr3j5em6v6ldtbgebslbmmvurmc.apps.googleusercontent.com', callback: entrarConGoogle });
-      google.accounts.id.renderButton(caja, {
-        theme: 'outline', size: 'large', text: 'continue_with', width: 280
-      });
-    });
+  google.accounts.id.initialize({ client_id: '723335418763-8a72eqr3j5em6v6ldtbgebslbmmvurmc.apps.googleusercontent.com', callback: entrarConGoogle });
+  google.accounts.id.renderButton(caja, {
+    theme: 'filled_blue', size: 'large', text: 'continue_with', width: 280
+  });
+});
 
     async function entrarConGoogle(respuesta) {
       hideMessages();
