@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pagar tu curso de SolidWorks</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍🏫</text></svg>">
-<!-- Pega aquí tu código base del píxel de Meta -->
 <style>
 :root{color-scheme:light;--bg:#eef2f5;--card:#fff;--ink:#14283a;--soft:#53687a;--line:#c5d2dd;--blue:#0b5cad;--on:#fff}
 *{box-sizing:border-box}
@@ -53,6 +52,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 <script>
 // CAMBIA SOLO ESTOS DATOS
 const C = {
+  pixel: "TU_ID_DE_PIXEL",
   curso: "Curso de SolidWorks",
   precio: 375,
   stripe: "https://buy.stripe.com/7sY9ATaYKbnH4AlfOB4ZG42",
@@ -98,23 +98,22 @@ for (const [id, datos] of [["transfer", C.transferencia], ["oxxo", C.oxxo]]) {
   }
 }
 
-// Inicio de pago para Meta: una sola vez por visita
-let enviado = false;
-function inicioPago(){
-  if (!enviado && window.fbq) {
-    fbq("track", "InitiateCheckout", {value: C.precio, currency: "MXN"});
-    enviado = true;
-  }
-}
-$("stripe").addEventListener("click", inicioPago);
-$("mp").addEventListener("click", inicioPago);
 document.querySelectorAll("details").forEach(d =>
   d.addEventListener("toggle", () => {
     if (!d.open) return;
     // Al abrir una opción se cierra la otra
     document.querySelectorAll("details").forEach(o => { if (o !== d) o.open = false; });
-    inicioPago();
   }));
+
+// Píxel de Meta: inicio de pago al abrir la página
+if (/^\d+$/.test(C.pixel)) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+  s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("init", C.pixel);
+  fbq("track", "PageView");
+  fbq("track", "InitiateCheckout", {value: C.precio, currency: "MXN"});
+}
 </script>
 </body>
 </html>
