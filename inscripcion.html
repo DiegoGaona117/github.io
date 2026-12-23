@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 días Gratis — Curso SolidWorks | Diego Gaona</title>
+<meta name="description" content="Acceso completo al curso SolidWorks por 5 días, sin tarjeta. +170 lecciones, simulador CSWA y soporte personal.">
+<meta property="fb:app_id" content="392241650294847">
+<meta property="fb:admins" content="100003831708496">
+<meta property="og:title" content="Prueba el Curso SolidWorks 5 días gratis — Diego Gaona">
+<meta property="og:description" content="Acceso completo a los 4 módulos. Sin tarjeta, sin presión.">
+<meta property="og:image" content="https://static.wixstatic.com/media/32c95b_6e808bd13c5b4fc786fdc4365110507f~mv2.webp">
+<meta property="og:url" content="https://cursodiegogaona.com/acceso-gratuito">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%234f46e5'/><text y='72' x='50' text-anchor='middle' font-size='62' font-family='sans-serif' font-weight='bold' fill='white'>3D</text></svg>">
+<link rel="preconnect" href="https://static.wixstatic.com">
+<link rel="preconnect" href="https://connect.facebook.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Facebook Pixel -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '373277814132384');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=373277814132384&ev=PageView&noscript=1"
+></noscript>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RN68VLQLTW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-RN68VLQLTW');
+</script>
+<style>
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── TOKENS ── */
+:root {
+  --bg:             #f9f9f8;
+  --white:          #ffffff;
+  --border:         #e4e4e0;
+  --accent:         #4f46e5;
+  --accent-hover:   #4338ca;
+  --accent-subtle:  #eef2ff;
+  --text:           #0f0f0e;
+  --text-secondary: #4b5563;
+  --text-muted:     #6b7280;
+  --green-bg:       #f0fdf4;
+  --green-border:   #bbf7d0;
+  --red:            #dc2626;
+  --red-light:      rgba(239,68,68,0.08);
+  --r:              12px;
+  --shadow:         0 2px 20px rgba(0,0,0,0.05);
+}
+
+/* ── BASE ── */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  /* Evita zoom accidental en doble tap (móvil) */
+  touch-action: manipulation;
+}
+
+/* ── ACCESIBILIDAD: label oculto visualmente pero legible por lectores ── */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── HEADER ── */
+header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-dot {
+  width: 8px; height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.header-pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 100px;
+}
+
+/* ── PAGE (mobile-first, max-width para desktop) ── */
+.page {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 28px 20px 72px;  /* más compacto arriba en móvil */
+}
+
+@media (min-width: 520px) {
+  .page { padding: 40px 24px 80px; }
+}
+
+/* ── HERO ── */
+.hero { margin-bottom: 28px; }
+
+@media (min-width: 520px) {
+  .hero { margin-bottom: 36px; }
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+h1 {
+  /* Mobile: compacto pero impactante */
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+@media (min-width: 520px) {
+  h1 { font-size: 36px; margin-bottom: 14px; }
+}
+
+.sub {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  font-weight: 500;
+}
+
+@media (min-width: 520px) {
+  .sub { font-size: 16px; }
+}
+
+/* ── FORM ── */
+.form-wrap {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+@media (min-width: 520px) {
+  .form-wrap { padding: 24px; margin-bottom: 20px; }
+}
+
+/* Mobile-first: columna por defecto, fila en pantallas más anchas */
+.input-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (min-width: 480px) {
+  .input-row { flex-direction: row; }
+}
+
+label.email-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.email-input {
+  width: 100%;
+  min-width: 0;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  /* 16px mínimo en móvil — evita zoom automático en iOS Safari */
+  font-size: 16px;
+  /* 48px mínimo de altura táctil */
+  padding: 14px 16px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  -webkit-appearance: none;
+  flex: 1;
+}
+
+.email-input::placeholder { color: var(--text-muted); }
+
+.email-input:focus {
+  border-color: var(--accent);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+}
+
+.email-input.error {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px var(--red-light);
+}
+
+/* Botón: ancho completo en móvil, auto en desktop */
+.btn {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--r);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  /* 48px táctil mínimo */
+  padding: 14px 22px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s, transform 0.1s;
+  box-shadow: 0 4px 14px rgba(79,70,229,0.28);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+@media (min-width: 480px) {
+  .btn { width: auto; }
+}
+
+.btn:hover  { background: var(--accent-hover); }
+.btn:active { transform: scale(0.97); }
+.btn:disabled {
+  background: #a5b4fc;
+  box-shadow: none;
+  transform: none;
+  cursor: default;
+}
+
+.field-error {
+  font-size: 13px;
+  color: var(--red);
+  font-weight: 600;
+  margin-top: 8px;
+  display: none;
+}
+
+.form-note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.note-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #dc2626;
+  border: 1px solid #dc2626;
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+
+/* ── SUCCESS ── */
+.success-wrap {
+  display: none;
+  background: var(--white);
+  border: 1px solid var(--green-border);
+  border-radius: 16px;
+  padding: 28px 20px;
+  text-align: center;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+@media (min-width: 520px) {
+  .success-wrap { padding: 32px 28px; margin-bottom: 20px; }
+}
+
+.success-icon {
+  width: 52px; height: 52px;
+  background: var(--green-bg);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 22px;
+}
+
+.success-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+
+.success-msg {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  font-weight: 500;
+}
+
+.success-email {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.success-link {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Aviso de spam: línea propia, destacada pero limpia */
+.success-spam {
+  display: inline-block;
+  margin: 16px 0 4px;
+  padding: 8px 16px;
+  background: var(--accent-subtle);
+  color: var(--accent);
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Texto de ayuda al final */
+.success-help {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+/* Espacio entre párrafos del mensaje de éxito */
+.success-wrap .success-msg { margin-top: 8px; }
+.success-wrap .success-msg + .video-wrap { margin-top: 20px; }
+
+/* Video del mensaje de éxito */
+.video-wrap {
+  display: none;
+  margin: 20px 0;
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r);
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--border);
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-caption {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* ── TRUST ── */
+.trust {
+  display: grid;
+  /* 2x2 en pantallas muy pequeñas, 4 columnas desde 360px */
+  grid-template-columns: 1fr 1fr;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+@media (min-width: 360px) {
+  .trust { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (min-width: 520px) {
+  .trust { margin-bottom: 36px; }
+}
+
+.trust-item {
+  padding: 14px 8px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+/* En 4 columnas, quitamos borde derecho al último y bordes inferiores */
+@media (min-width: 360px) {
+  .trust-item:last-child { border-right: none; }
+  .trust-item { border-bottom: none; }
+}
+
+/* En 2x2: quitar borde derecho en posiciones pares, borde inferior en últimas dos */
+@media (max-width: 359px) {
+  .trust-item:nth-child(2n) { border-right: none; }
+  .trust-item:nth-child(3),
+  .trust-item:nth-child(4) { border-bottom: none; }
+}
+
+.trust-num {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.trust-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ── INCLUDES ── */
+.includes-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.includes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.include-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.include-icon {
+  width: 32px; height: 32px;
+  background: var(--accent-subtle);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+  /* Asegura que el ícono no se aplaste en móvil */
+  min-width: 32px;
+}
+
+.include-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+  padding-top: 2px;
+}
+
+.include-detail {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* ── SPINNER ── */
+.spinner {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.65s linear infinite;
+  vertical-align: middle;
+  margin-right: 7px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 18px 20px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+  background: var(--white);
+}
+
+footer a { color: var(--text-muted); text-decoration: none; }
+footer a:hover { color: var(--text-secondary); }
+</style>
+<script src="https://accounts.google.com/gsi/client" async></script>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    Diego Gaona
+  </div>
+  <div class="header-pill">Curso SolidWorks</div>
+</header>
+
+<main class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="eyebrow">Curso SolidWorks · 5 días gratis · Sin tarjeta</div>
+    <h1>¿Empezando de cero y quieres certificarte?</h1>
+    <p class="sub">Entra con tu cuenta de Google y empieza ahora tus 5 días de acceso completo. Si no te convence, no pagas nada.</p>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-wrap" id="form-wrap" style="text-align:center">
+    <div id="googleBtn" style="display:flex;justify-content:center;min-height:44px"></div>
+    <p class="field-error" id="reg-error" role="alert"></p>
+    <p class="sub" id="reg-estado" role="status"></p>
+  </div>
+
+  <!-- TRUST -->
+  <div class="trust" aria-label="Cifras del curso">
+    <div class="trust-item">
+      <span class="trust-num">+19k</span>
+      <span class="trust-label">Estudiantes</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-num">+500</span>
+      <span class="trust-label">Certificados</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-num">4.8★</span>
+      <span class="trust-label">Calificación</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-num">80k</span>
+      <span class="trust-label">YouTube</span>
+    </div>
+  </div>
+
+  <!-- INCLUDES -->
+  <div class="includes-label">Qué incluye el acceso</div>
+  <div class="includes-list">
+    <div class="include-item">
+      <div class="include-icon" aria-hidden="true">📐</div>
+      <div>
+        <div class="include-title">Módulo 1 — Modelado 3D desde cero</div>
+        <div class="include-detail">+170 lecciones · 17 prácticas · Planos PDF</div>
+      </div>
+    </div>
+    <div class="include-item">
+      <div class="include-icon" aria-hidden="true">📄</div>
+      <div>
+        <div class="include-title">Módulo 2 — Planos técnicos profesionales</div>
+        <div class="include-detail">26 lecciones · Documentos · Vistas · Exportar PDF</div>
+      </div>
+    </div>
+    <div class="include-item">
+      <div class="include-icon" aria-hidden="true">⚙️</div>
+      <div>
+        <div class="include-title">Módulo 3 — Ensambles y mecanismos</div>
+        <div class="include-detail">41 lecciones · Animaciones · Simulación de movimiento</div>
+      </div>
+    </div>
+    <div class="include-item">
+      <div class="include-icon" aria-hidden="true">🎯</div>
+      <div>
+        <div class="include-title">Módulo 4 — Simulador examen CSWA</div>
+        <div class="include-detail">3 exámenes · 36 preguntas · Condición real</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  © 2026 Diego Gaona · Mentoría SolidWorks &nbsp;·&nbsp;
+  <a href="https://wa.me/5214621579719">WhatsApp</a>
+</footer>
+
+<script>
+  /* ── SETEA KEY DE ESTE LANDING (va primero) ── */
+  localStorage.setItem('fb_visita2', 'ok');
+
+  /* ── ORDER CODE ── */
+  function getOrCreateOrderCode() {
+    let code = localStorage.getItem('order_code');
+    if (!code) {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let random = '';
+      for (let i = 0; i < 5; i++) {
+        random += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      code = 'PL-' + random;
+      localStorage.setItem('order_code', code);
+    }
+    return code;
+  }
+
+  const ORDER_CODE = getOrCreateOrderCode();
+
+  /* ── CONSTANTES ── */
+  const WEBHOOK    = 'https://hook.us1.make.com/l7b8gps8gjqwtcj95xslmj9p5nmhh5fv';
+  const WEBHOOK_GS = 'https://script.google.com/macros/s/AKfycbxEbbDW-MwWJQSorzOfWovtWb4YPGWaLp2XTMFgNPCuMI1qoTQZVgWh_W14qOJ8QoK3_g/exec';
+
+  /* ID del video de YouTube (lo que va después de v= en el link). Vacío = no se muestra video */
+  const VIDEO_YT = '3hk43fo4Uy4';
+
+  function getCookie(name) {
+    const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+    return match ? match[2] : '';
+  }
+
+  /* ── ATRIBUCIÓN: guarda fbclid y UTM al llegar (último clic) ── */
+  function guardarAtribucion() {
+    try {
+      const q = new URLSearchParams(location.search);
+      const fbclid = q.get('fbclid');
+      const prev = JSON.parse(localStorage.getItem('dg_atrib') || '{}');
+      const nuevo = Object.assign({}, prev);
+
+      if (fbclid && fbclid !== prev.fbclid) {
+        nuevo.fbclid = fbclid;
+        nuevo.fbclid_ts = Date.now();          // momento del clic
+      }
+      ['utm_source', 'utm_campaign', 'utm_content'].forEach(function (k) {
+        const v = q.get(k);
+        if (v) nuevo[k] = v;
+      });
+      localStorage.setItem('dg_atrib', JSON.stringify(nuevo));
+    } catch (e) {}
+  }
+  guardarAtribucion();
+
+  /* Devuelve los datos de atribución listos para mandar con el registro */
+  function getAtribucion() {
+    let a = {};
+    try { a = JSON.parse(localStorage.getItem('dg_atrib') || '{}'); } catch (e) {}
+
+    // fbc: la cookie del píxel; si no existe (Safari, bloqueadores),
+    // se reconstruye con el fbclid guardado. Formato: fb.1.<ms del clic>.<fbclid>
+    let fbc = getCookie('_fbc');
+    if (!fbc && a.fbclid) fbc = 'fb.1.' + (a.fbclid_ts || Date.now()) + '.' + a.fbclid;
+
+    return {
+      fbc: fbc,
+      fbp: getCookie('_fbp'),
+      user_agent: navigator.userAgent,
+      utm_source: a.utm_source || '',
+      utm_campaign: a.utm_campaign || '',
+      utm_content: a.utm_content || ''
+    };
+  }
+
+  /* ── TRACKING GAS — solo si ya visitó planos ── */
+  async function trackPageView() {
+    if (localStorage.getItem('fb_visita') !== 'ok') return;
+
+    let ip = '', pais = '';
+    try {
+      const geo = await fetch('https://ipapi.co/json/');
+      const geoData = await geo.json();
+      ip = geoData.ip;
+      pais = geoData.country_name;
+    } catch(e) {}
+
+    fetch(WEBHOOK_GS, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({
+        tipo: 'pageview',
+        order_code: ORDER_CODE,
+        timestamp: new Date().toISOString(),
+        ip,
+        pais,
+        fbp: getCookie('_fbp'),
+        fbc: getCookie('_fbc'),
+        user_agent: navigator.userAgent,
+        fuente: 'landing-acceso-gratuito',
+        trafico: 'retargeting1',
+        referrer: document.referrer || 'directo'  // ← agregado
+      })
+    });
+  }
+
+  trackPageView();
+
+  /* ── META PIXEL — ViewContent si ya visitó planos ── */
+  if (localStorage.getItem('fb_visita') === 'ok') {
+    if (typeof fbq !== 'undefined') fbq('track', 'ViewContent'); // ← guardia agregada
+  }
+
+  /* ── REGISTRO CON GOOGLE ── */
+  const CLIENT_ID = '723335418763-8a72eqr3j5em6v6ldtbgebslbmmvurmc.apps.googleusercontent.com';
+  const caja      = document.getElementById('googleBtn');
+  const regError  = document.getElementById('reg-error');
+  const regEstado = document.getElementById('reg-estado');
+
+  function mostrarError(t) { regError.textContent = t; regError.style.display = t ? 'block' : 'none'; }
+
+  // Facebook e Instagram no dejan entrar con Google: hay que abrir el navegador
+  function avisoNavegador() {
+    const a = document.createElement('a');
+    a.className = 'btn';
+    a.style.cssText = 'display:block;text-decoration:none';
+    if (/Android/i.test(navigator.userAgent)) {
+      a.textContent = 'Abrir en Chrome para registrarme';
+      a.href = 'intent://' + location.href.replace(/^https?:\/\//, '') +
+               '#Intent;scheme=https;package=com.android.chrome;end';
+    } else {
+      a.textContent = 'Copiar enlace';
+      a.href = '#';
+      a.onclick = function (e) {
+        e.preventDefault();
+        navigator.clipboard.writeText(location.href)
+          .then(() => { a.textContent = 'Enlace copiado. Pégalo en Safari'; });
+      };
+      regEstado.textContent = 'Toca los tres puntos y elige abrir en el navegador, o copia el enlace y pégalo en Safari.';
+    }
+    caja.appendChild(a);
+  }
+
+  async function registrar(respuesta) {
+    mostrarError('');
+    regEstado.textContent = 'Activando tu acceso…';
+    try {
+      const params = new URLSearchParams({ action: 'registroGoogle', credential: respuesta.credential });
+      const data = await (await fetch(WEBHOOK_GS + '?' + params)).json();
+      if (!data.ok) { regEstado.textContent = ''; return mostrarError(data.mensaje || 'No se pudo registrar.'); }
+
+      localStorage.setItem('dg_sesion', JSON.stringify({
+        email: data.email, estado: data.estado, codigo: data.codigo,
+        expira: Date.now() + 30 * 24 * 60 * 60 * 1000
+      }));
+
+      // Solo los nuevos cuentan como Lead y se mandan a Make (atribución)
+      if (data.nuevo) {
+        if (typeof fbq !== 'undefined') fbq('track', 'Lead');
+        await fetch(WEBHOOK, {
+          method: 'POST', keepalive: true,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.assign({
+            email: data.email, event2: 'inscripcion',
+            fuente: 'landing-acceso-gratuito', fecha: new Date().toISOString()
+          }, getAtribucion()))
+        }).catch(() => {});
+      }
+      location.href = 'mis-cursos.html';
+    } catch (e) {
+      regEstado.textContent = '';
+      mostrarError('No se pudo conectar. Intenta de nuevo.');
+    }
+  }
+
+  window.addEventListener('load', () => {
+    if (new URLSearchParams(location.search).get('cupon')) return;
+    if (/FBAN|FBAV|Instagram/i.test(navigator.userAgent)) return avisoNavegador();
+    if (!window.google) return mostrarError('No cargó el botón de Google. Recarga la página.');
+    google.accounts.id.initialize({ client_id: CLIENT_ID, callback: registrar });
+    google.accounts.id.renderButton(caja, { theme: 'filled_blue', size: 'large', text: 'continue_with', width: 280 });
+  });
+</script>
+<!-- ============================================================
+     MODO CUPÓN — pega este bloque justo ANTES de </body>,
+     después del <script> que ya tienes en la página.
+     Sin ?cupon=... en la URL no hace nada (sigue la prueba de 5 días).
+     ============================================================ -->
+<script>
+(function () {
+  var cupon = (new URLSearchParams(location.search).get('cupon') || '').replace(/\D/g, '');
+  if (!cupon) return;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var BTN = 'Da clic aquí para activar tu curso';
+  var form = $('form-wrap');
+  form.style.display = 'none';
+  document.title = 'Activa tu curso completo — Diego Gaona';
+  document.querySelectorAll('.trust, .includes-label, .includes-list').forEach(function (el) { el.style.display = 'none'; });
+  document.querySelector('.eyebrow').textContent = 'Activación de curso';
+  document.querySelector('h1').textContent = 'Activa tu curso completo';
+  document.querySelector('.sub').textContent = 'Estamos verificando tu pago…';
+
+  // ¿Ya tiene sesión iniciada en este navegador?
+  var ses = null, timer = null;
+  try {
+    var s = JSON.parse(localStorage.getItem('dg_sesion'));
+    if (s && s.email && s.codigo && Date.now() < s.expira) ses = s;
+  } catch (e) {}
+
+  var box = document.createElement('div');
+  box.className = 'form-wrap';
+  box.setAttribute('role', 'status');
+  box.innerHTML =
+    '<p class="sub" id="cup-msg">Verificando tu cupón…</p>' +
+    '<div id="cup-ses" style="display:none;margin-top:14px">' +
+      '<p class="sub" style="margin-bottom:10px">Activando tu curso en: <strong id="cup-ses-mail"></strong>…</p>' +
+      '<a href="#" id="cup-otro" style="display:block;font-weight:700;color:var(--accent)">¿No es tu cuenta? Usar otro correo</a>' +
+    '</div>' +
+    '<div id="cup-form" style="display:none;margin-top:14px">' +
+      '<div style="display:flex;flex-direction:column;gap:10px">' +
+        '<input type="email" id="cup-email" class="email-input" placeholder="tucorreo@gmail.com" autocomplete="email" inputmode="email" aria-label="Correo de Gmail">' +
+        '<input type="email" id="cup-email2" class="email-input" placeholder="Repite tu correo de Gmail" autocomplete="off" inputmode="email" aria-label="Repite tu correo de Gmail">' +
+        '<button class="btn" id="cup-btn" type="button">' + BTN + '</button>' +
+      '</div>' +
+      '<div class="form-note"><span class="note-tag">Solo Gmail</span> Usa este correo para entrar al curso.</div>' +
+    '</div>' +
+    '<div class="field-error" id="cup-err" role="alert"></div>';
+  form.parentNode.insertBefore(box, form);
+
+  function llamar(params) {
+    return fetch(WEBHOOK_GS + '?' + new URLSearchParams(params))
+      .then(function (r) { return r.json(); })
+      .catch(function () { return { ok: false, mensaje: 'No se pudo conectar. Intenta de nuevo.' }; });
+  }
+  function error(t) { var e = $('cup-err'); e.textContent = t; e.style.display = t ? 'block' : 'none'; }
+  function enlace(texto, href, esBoton) {
+    var a = document.createElement('a');
+    a.href = href; a.textContent = texto;
+    if (esBoton) { a.className = 'btn'; a.style.cssText = 'display:block;text-align:center;text-decoration:none;margin-top:14px'; }
+    else { a.style.cssText = 'display:block;margin-top:10px;font-weight:700;color:var(--accent)'; }
+    $('cup-msg').parentNode.appendChild(a);
+  }
+
+  llamar({ action: 'validarCupon', cupon: cupon }).then(function (d) {
+    if (d.ok) {
+      document.querySelector('.sub').textContent = 'Activa el curso con tu correo de Gmail.';
+      $('cup-msg').textContent = '¡Tu pago está confirmado!';
+      if (!ses) { $('cup-form').style.display = 'block'; }
+      else if (String(ses.estado || '').toLowerCase() === 'completo') {
+        // Ya tiene el curso completo: no se gasta el cupón
+        document.querySelector('.sub').textContent = '';
+        $('cup-msg').textContent = 'Ya tienes el curso completo. Entrando a tus cursos…';
+        setTimeout(function () { location.href = 'mis-cursos.html'; }, 1500);
+      } else {
+        // Sesión iniciada: se activa solo, con 3 segundos para cancelar
+        $('cup-ses-mail').textContent = ses.email;
+        $('cup-ses').style.display = 'block';
+        timer = setTimeout(function () { activar(ses.email, ses.codigo, null); }, 3000);
+      }
+    } else {
+      document.querySelector('.sub').textContent = '';
+      $('cup-msg').textContent = d.mensaje || 'Este cupón no es válido.';
+      enlace(ses ? 'Ir a mis cursos' : 'Iniciar sesión', ses ? 'mis-cursos.html' : 'https://diegogaona117.github.io/login/', false);
+      enlace('Escríbeme por WhatsApp', 'https://wa.me/5214621579719', false);
+    }
+  });
+
+  // sesionCodigo solo se manda si el correo es el de la sesión abierta (prueba de que es el dueño)
+  function activar(email, sesionCodigo, b) {
+    error('');
+    if (b) { b.disabled = true; b.textContent = 'Activando…'; }
+    var params = { action: 'activarCupon', cupon: cupon, email: email };
+    if (sesionCodigo) params.sesion = sesionCodigo;
+    llamar(params).then(function (d) {
+      if (d.ok) {
+        $('cup-ses').style.display = 'none';
+        $('cup-form').style.display = 'none';
+        document.querySelector('.sub').textContent = '';
+        $('cup-msg').textContent = d.mensaje || '¡Listo! Tu curso está activado.';
+        if (d.codigo) {
+          try {
+            var prev = (ses && ses.email === email) ? ses : {};
+            localStorage.setItem('dg_sesion', JSON.stringify(Object.assign({}, prev, {
+              email: email, codigo: d.codigo, estado: d.estado || 'completo', productos: '',
+              expira: Date.now() + 30 * 24 * 60 * 60 * 1000
+            })));
+            setTimeout(function () { location.href = 'mis-cursos.html'; }, 1500);
+          } catch (e) { enlace('Entrar a mis cursos', 'mis-cursos.html', true); }
+        } else {
+          enlace('Iniciar sesión', 'https://diegogaona117.github.io/login/', true);
+        }
+      } else {
+        error(d.mensaje || 'No se pudo activar.');
+        if (b) { b.disabled = false; b.textContent = BTN; }
+        else { $('cup-ses').style.display = 'none'; $('cup-form').style.display = 'block'; }
+      }
+    });
+  }
+
+  $('cup-otro').onclick = function (e) {
+    e.preventDefault(); error(''); clearTimeout(timer);
+    $('cup-ses').style.display = 'none'; $('cup-form').style.display = 'block';
+  };
+  $('cup-btn').onclick = function () {
+    var email = $('cup-email').value.trim().toLowerCase();
+    var email2 = $('cup-email2').value.trim().toLowerCase();
+    if (!/^[a-z0-9._%+\-]+@gmail\.com$/.test(email)) return error('Escribe un correo @gmail.com válido.');
+    if (email !== email2) return error('Los dos correos no coinciden. Revísalos.');
+    activar(email, (ses && ses.email === email) ? ses.codigo : '', this);
+  };
+
+  // Enter activa el cupón y no dispara el formulario de prueba
+  ['cup-email', 'cup-email2'].forEach(function (id) {
+    $(id).addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.stopPropagation(); $('cup-btn').click(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
