@@ -1208,7 +1208,7 @@
         setInterval(revalidarSesionServidor, REVALIDAR_CADA_MS);
     });
 
-    /* mejoras.js: va DESPUÉS de tu <script> principal (usa leerSesion) */
+/* mejoras.js: va DESPUÉS de tu <script> principal (usa leerSesion) */
 (function () {
   const PAGO = 'https://app.cursodiegogaona.com/pago';
   const sesion = leerSesion();
@@ -1245,16 +1245,15 @@
       '<a class="oferta-cta" target="_blank" rel="noopener" href="' + PAGO + '">Quiero mi acceso</a>';
     antesDe.parentNode.insertBefore(div, antesDe);
   }
-  cierre(document.querySelector('.section-label'));
   cierre(document.querySelector('footer'));
 
-  document.querySelectorAll('.card').forEach(card => {
-    const esDrive = card.href.includes('drive.google.com');
-    // Con sesión de prueba se puede entrar a los módulos, pero no descargar el paquete
-    if (sesion && !esDrive) return;
-    card.href = PAGO;
-    card.querySelector('.btn-card').textContent = 'Desbloquear';
-  });
+  // Las clases quedan como estaban: cada módulo decide quién entra.
+  // Solo el paquete de planos manda al pago.
+  const planos = document.querySelector('.card[href*="drive.google.com"]');
+  if (planos) {
+    planos.href = PAGO;
+    planos.querySelector('.btn-card').textContent = 'Desbloquear';
+  }
 })();
 </script>
 
