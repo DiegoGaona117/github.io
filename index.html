@@ -1207,6 +1207,55 @@
         revalidarSesionServidor();
         setInterval(revalidarSesionServidor, REVALIDAR_CADA_MS);
     });
+
+    /* mejoras.js: va DESPUÉS de tu <script> principal (usa leerSesion) */
+(function () {
+  const PAGO = 'https://app.cursodiegogaona.com/pago';
+  const sesion = leerSesion();
+  const completo = !!sesion && String(sesion.estado || '').trim().toLowerCase() === 'completo';
+
+  const css = document.createElement('style');
+  css.textContent = `
+    .grid-bonus{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+    .grid-bonus .card-bonus{grid-column:auto;display:flex}
+    .grid-bonus .card-img-wrap{height:auto;aspect-ratio:16/9}
+    .grid-bonus .card-img{height:100%}
+    .grid-bonus .card-body{padding:14px}
+    .grid-bonus .card-title{font-size:15px}
+    .grid-bonus .card-desc,.grid-bonus .card-features{display:none}
+    .grid-bonus .card-footer{padding:12px 14px}
+    .cierre{max-width:1152px;margin:0 auto 48px;padding:24px;border:1px solid var(--orange);
+      border-radius:14px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+    .cierre p{font-size:18px;font-weight:700}
+    .cierre small{display:block;font-size:13px;font-weight:400;color:var(--dim)}
+    @media(max-width:1200px){.cierre{margin-left:16px;margin-right:16px}}
+  `;
+  document.head.appendChild(css);
+
+  if (completo) return;   // tu alumno con acceso completo no ve nada de venta
+
+  document.querySelector('.hero h1').textContent = 'Curso de SolidWorks en video, desde cero hasta el CSWA';
+  document.querySelector('.hero p').textContent =
+    'Aprende a modelar piezas, hacer planos y armar ensambles conmigo, Diego Gaona, y practica con un simulador del examen CSWA.';
+
+  function cierre(antesDe) {
+    const div = document.createElement('div');
+    div.className = 'cierre';
+    div.innerHTML = '<p>Acceso completo por $375 MXN<small>Pago único, acceso de por vida</small></p>' +
+      '<a class="oferta-cta" target="_blank" rel="noopener" href="' + PAGO + '">Quiero mi acceso</a>';
+    antesDe.parentNode.insertBefore(div, antesDe);
+  }
+  cierre(document.querySelector('.section-label'));
+  cierre(document.querySelector('footer'));
+
+  document.querySelectorAll('.card').forEach(card => {
+    const esDrive = card.href.includes('drive.google.com');
+    // Con sesión de prueba se puede entrar a los módulos, pero no descargar el paquete
+    if (sesion && !esDrive) return;
+    card.href = PAGO;
+    card.querySelector('.btn-card').textContent = 'Desbloquear';
+  });
+})();
 </script>
 
 </body>
