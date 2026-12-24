@@ -1245,6 +1245,30 @@
       '<a class="oferta-cta" target="_blank" rel="noopener" href="' + PAGO + '">Quiero mi acceso</a>';
     antesDe.parentNode.insertBefore(div, antesDe);
   }
+  // Preguntas frecuentes: sin sesión, "Removido" y prueba (completo ya salió arriba)
+  const preguntas = [
+    ['¿Necesito experiencia?', 'No. El curso empieza desde cero.'],
+    ['¿Qué necesito para tomar el curso?', 'Una computadora con SolidWorks instalado para practicar mientras ves los videos.'],
+    ['¿Qué incluye?', 'Más de 232 lecciones en video y PDF, simulador CSWA con 3 exámenes, más de 200 planos PDF y 2 proyectos completos.'],
+    ['¿Pago una sola vez?', 'Sí. Son $375 MXN en un pago único y el acceso es de por vida.'],
+    ['¿Cómo me inscribo?', 'Toca "Quiero mi acceso" y sigue los pasos de la página de pago.'],
+    ['¿Incluye el examen oficial CSWA?', 'No. Incluye la preparación y el simulador; el examen oficial es aparte.'],
+    ['¿Puedo verlo desde el celular?', 'Puedes abrirlo, pero está pensado para computadora, que es donde trabajas con SolidWorks.']
+  ];
+  css.textContent += `
+    .faq{max-width:880px;margin:0 auto 32px;padding:0 16px}
+    .faq h2{font-size:24px;margin-bottom:8px}
+    .faq details{border-bottom:1px solid var(--border2)}
+    .faq summary{cursor:pointer;padding:16px 0;font-weight:600}
+    .faq p{padding-bottom:16px;color:var(--dim);line-height:1.6}
+  `;
+  const faq = document.createElement('section');
+  faq.className = 'faq';
+  faq.innerHTML = '<h2>Preguntas frecuentes</h2>' + preguntas.map(
+    ([q, r]) => '<details><summary>' + q + '</summary><p>' + r + '</p></details>').join('');
+  const pie = document.querySelector('footer');
+  pie.parentNode.insertBefore(faq, pie);
+
   cierre(document.querySelector('footer'));
 
   // Las clases quedan como estaban: cada módulo decide quién entra.
