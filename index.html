@@ -1224,11 +1224,6 @@
     .grid-bonus .card-title{font-size:15px}
     .grid-bonus .card-desc,.grid-bonus .card-features{display:none}
     .grid-bonus .card-footer{padding:12px 14px}
-    .cierre{max-width:1152px;margin:0 auto 48px;padding:24px;border:1px solid var(--orange);
-      border-radius:14px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-    .cierre p{font-size:18px;font-weight:700}
-    .cierre small{display:block;font-size:13px;font-weight:400;color:var(--dim)}
-    @media(max-width:1200px){.cierre{margin-left:16px;margin-right:16px}}
   `;
   document.head.appendChild(css);
 
@@ -1238,13 +1233,6 @@
   document.querySelector('.hero p').textContent =
     'Aprende a modelar piezas, hacer planos y armar ensambles conmigo, Diego Gaona, y practica con un simulador del examen CSWA.';
 
-  function cierre(antesDe) {
-    const div = document.createElement('div');
-    div.className = 'cierre';
-    div.innerHTML = '<p>Acceso completo por $375 MXN<small>Pago único, acceso de por vida</small></p>' +
-      '<a class="oferta-cta" target="_blank" rel="noopener" href="' + PAGO + '">Quiero mi acceso</a>';
-    antesDe.parentNode.insertBefore(div, antesDe);
-  }
   // Preguntas frecuentes: sin sesión, "Removido" y prueba (completo ya salió arriba)
   const preguntas = [
     ['¿Necesito experiencia?', 'No. El curso empieza desde cero.'],
@@ -1269,7 +1257,30 @@
   const pie = document.querySelector('footer');
   pie.parentNode.insertBefore(faq, pie);
 
-  cierre(document.querySelector('footer'));
+  // Ficha final: todo lo que obtiene
+  css.textContent += `
+    .ficha{max-width:480px;margin:0 auto 48px;padding:24px;background:var(--surface);
+      border:2px solid var(--orange);border-radius:16px}
+    .ficha h2{font-size:20px;text-align:center;margin-bottom:16px}
+    .ficha .oferta-precio{justify-content:center;margin:16px 0}
+    .ficha .oferta-cta{display:flex;justify-content:center}
+    @media(max-width:520px){.ficha{margin-left:16px;margin-right:16px}}
+  `;
+  const obtienes = [
+    '232+ lecciones en video y PDF: modelado, planos y ensambles',
+    'Simulador CSWA: 3 exámenes, 36 preguntas',
+    '+200 planos PDF para practicar',
+    'Proyectos: brazo robótico y bote de basura',
+    'Extras: Visualize, FreeCAD e Inventor',
+    'Acceso de por vida'
+  ];
+  const ficha = document.createElement('section');
+  ficha.className = 'ficha';
+  ficha.innerHTML = '<h2>Todo lo que vas a obtener</h2><ul class="oferta-lista">' +
+    obtienes.map(t => '<li>' + t + '</li>').join('') +
+    '</ul><div class="oferta-precio"><span class="oferta-monto">$375 MXN</span><span class="oferta-nota">pago único</span></div>' +
+    '<a class="oferta-cta" target="_blank" rel="noopener" href="' + PAGO + '">Quiero mi acceso</a>';
+  pie.parentNode.insertBefore(ficha, pie);
 
   // Las clases quedan como estaban: cada módulo decide quién entra.
   // Solo el paquete de planos manda al pago.
