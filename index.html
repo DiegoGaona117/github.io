@@ -1234,14 +1234,15 @@
 
   // Preguntas frecuentes: sin sesión, "Removido" y prueba (completo ya salió arriba)
   const preguntas = [
-    ['¿Necesito experiencia?', 'No. El curso empieza desde cero.'],
+    ['¿Necesito experiencia?', 'Empiezas desde cero y avanzas paso a paso, así que puedes entrar aunque nunca hayas abierto SolidWorks.'],
     ['¿Qué necesito para tomar el curso?', 'Una computadora con SolidWorks instalado para practicar mientras ves los videos.'],
     ['¿Qué incluye?', 'Más de 232 lecciones en video y PDF, simulador CSWA con 3 exámenes, más de 200 planos PDF y 2 proyectos completos.'],
     ['¿Pago una sola vez?', 'Sí. Son $375 MXN en un pago único y el acceso es de por vida.'],
     ['¿Cómo pago y recibo mi acceso?', 'Toca "Quiero mi acceso". El pago es por Mercado Pago; sigue los pasos de la página de pago.'],
-    ['¿Puedo probar antes de pagar?', 'Sí, hay una prueba gratis de 5 días.'],
-    ['¿El curso incluye SolidWorks?', 'No. El programa no está incluido; necesitas tenerlo instalado en tu computadora.'],
-    ['¿Incluye el examen oficial CSWA?', 'No. Incluye la preparación y el simulador; el examen oficial es aparte.'],
+    ['¿Puedo probar antes de pagar?', '¡Claro! Tienes una prueba gratis de 5 días.<br><a class="btn-prueba" target="_blank" rel="noopener" href="https://wa.me/5214621579719?text=Hola%20Diego%2C%20quiero%20la%20prueba%20gratis%20de%205%20d%C3%ADas.%20Mi%20correo%20Gmail%20es%3A%20">Pedir mi prueba por WhatsApp</a>'],
+    ['¿Qué versión de SolidWorks necesito?', 'Puedes seguir el curso con la versión 2017 o cualquier versión posterior.'],
+    ['¿El curso incluye SolidWorks?', 'El programa se consigue por separado. Solo necesitas tenerlo instalado para practicar mientras ves las clases.'],
+    ['¿Incluye el examen oficial CSWA?', 'El curso te prepara con los módulos y un simulador de 3 exámenes. El examen oficial se contrata por separado.'],
     ['¿Puedo verlo desde el celular?', 'Puedes abrirlo, pero está pensado para computadora, que es donde trabajas con SolidWorks.']
   ];
   css.textContent += `
@@ -1249,6 +1250,8 @@
     .faq h2{font-size:24px;margin-bottom:8px}
     .faq details{border-bottom:1px solid var(--border2)}
     .faq summary{cursor:pointer;padding:16px 0;font-weight:600}
+    .faq .btn-prueba{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:10px;
+      background:#15803d;color:#fff;font-weight:700;text-decoration:none}
     .faq p{padding-bottom:16px;color:var(--dim);line-height:1.6}
   `;
   const faq = document.createElement('section');
